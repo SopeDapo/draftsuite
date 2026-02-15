@@ -16,11 +16,14 @@ export function Navbar() {
         </Link>
 
         <div className="hidden md:flex items-center space-x-6 text-sm font-medium">
+          <Link href="/dashboard" className={`transition-colors hover:text-primary ${location === "/dashboard" ? "text-primary" : "text-muted-foreground"}`}>
+            Dashboard
+          </Link>
           <Link href="/generator" className={`transition-colors hover:text-primary ${location === "/generator" ? "text-primary" : "text-muted-foreground"}`}>
-            Proposal Generator
+            Generator
           </Link>
           <Link href="/pdf-tools" className={`transition-colors hover:text-primary ${location === "/pdf-tools" ? "text-primary" : "text-muted-foreground"}`}>
-            PDF Toolkit
+            PDF Tools
           </Link>
           <Link href="/pricing" className={`transition-colors hover:text-primary ${location === "/pricing" ? "text-primary" : "text-muted-foreground"}`}>
             Pricing
@@ -28,12 +31,9 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center space-x-4">
-          <Link href="/login" className="text-sm font-medium text-muted-foreground hover:text-primary hidden sm:block">
-            Log in
-          </Link>
-          <Link href="/generator">
+          <Link href="/dashboard">
             <Button size="sm" className="font-medium">
-              Get Started
+              Go to App
             </Button>
           </Link>
         </div>

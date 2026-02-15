@@ -8,14 +8,18 @@ import Home from "@/pages/Home";
 import ProposalGenerator from "@/pages/ProposalGenerator";
 import PdfToolkit from "@/pages/PdfToolkit";
 import Pricing from "@/pages/Pricing";
+import Dashboard from "@/pages/Dashboard";
+import Legal from "@/pages/Legal";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/dashboard" component={Dashboard} />
       <Route path="/generator" component={ProposalGenerator} />
       <Route path="/pdf-tools" component={PdfToolkit} />
       <Route path="/pricing" component={Pricing} />
+      <Route path="/privacy" component={Legal} />
       <Route component={NotFound} />
     </Switch>
   );
