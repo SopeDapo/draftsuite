@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import ProposalGenerator from "@/pages/ProposalGenerator";
 import PdfToolkit from "@/pages/PdfToolkit";
+import Pricing from "@/pages/Pricing";
 
 function Router() {
   return (
@@ -14,6 +15,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/generator" component={ProposalGenerator} />
       <Route path="/pdf-tools" component={PdfToolkit} />
+      <Route path="/pricing" component={Pricing} />
       <Route component={NotFound} />
     </Switch>
   );
