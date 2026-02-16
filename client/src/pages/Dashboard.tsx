@@ -2,16 +2,38 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, Plus, Clock, FilePlus, Scissors, Stamp, LayoutDashboard } from "lucide-react";
+import { FileText, Plus, Clock, FilePlus, Scissors, Stamp, LayoutDashboard, Trash2 } from "lucide-react";
 import { Link } from "wouter";
+import { useDraftStorage } from "@/hooks/useDraftStorage";
+import { useToast } from "@/hooks/use-toast";
+import { formatDistanceToNow } from "date-fns";
 
 export default function Dashboard() {
-  // Mock data for recent drafts
-  const drafts = [
-    { id: "1", title: "Project Alpha Proposal", type: "Proposal", date: "2 hours ago" },
-    { id: "2", title: "Standard NDA - Client X", type: "NDA", date: "Yesterday" },
-    { id: "3", title: "Invoice #2024-042", type: "Invoice", date: "3 days ago" },
-  ];
+  const { drafts, loading, remove } = useDraftStorage();
+  const { toast } = useToast();
+
+  const handleDeleteDraft = (id: string, title: string) => {
+    if (confirm(`Delete "${title}"?`)) {
+      const success = remove(id);
+      if (success) {
+        toast({
+          title: "Draft deleted",
+          description: "The draft has been removed.",
+        });
+      }
+    }
+  };
+
+  const getTypeLabel = (type: string) => {
+    const labels: Record<string, string> = {
+      "proposal": "Proposal",
+      "service-agreement": "Service Agreement",
+      "nda": "NDA",
+      "invoice": "Invoice",
+      "quotation": "Quotation",
+    };
+    return labels[type] || type;
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-background font-sans">
@@ -61,25 +83,49 @@ export default function Dashboard() {
             <Button variant="ghost" size="sm" className="text-muted-foreground">View All</Button>
           </div>
 
-          {drafts.length > 0 ? (
+          {loading ? (
+            <Card className="py-12">
+              <CardContent className="flex flex-col items-center text-center">
+                <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full mb-4"></div>
+                <p className="text-muted-foreground">Loading drafts...</p>
+              </CardContent>
+            </Card>
+          ) : drafts.length > 0 ? (
             <div className="grid gap-4">
-              {drafts.map((draft) => (
-                <Card key={draft.id} className="hover:border-primary/30 transition-colors cursor-pointer group">
+              {drafts.slice(0, 5).map((draft) => (
+                <Card key={draft.id} className="hover:border-primary/30 transition-colors group">
                   <CardContent className="p-4 flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="h-10 w-10 rounded bg-secondary flex items-center justify-center text-primary/60 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
-                        <FileText className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <h4 className="font-medium text-primary">{draft.title}</h4>
-                        <div className="flex gap-3 text-xs text-muted-foreground mt-1">
-                          <span>{draft.type}</span>
-                          <span>•</span>
-                          <span>{draft.date}</span>
+                    <Link href={`/generator?draft=${draft.id}`}>
+                      <div className="flex items-center gap-3 flex-1 cursor-pointer">
+                        <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                          <FileText className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <h4 className="font-medium text-primary">{draft.title}</h4>
+                          <div className="flex gap-3 text-xs text-muted-foreground mt-1">
+                            <span>{getTypeLabel(draft.type)}</span>
+                            <span>•</span>
+                            <span>{formatDistanceToNow(new Date(draft.updatedAt), { addSuffix: true })}</span>
+                          </div>
                         </div>
                       </div>
+                    </Link>
+                    <div className="flex gap-2">
+                      <Link href={`/generator?draft=${draft.id}`}>
+                        <Button variant="ghost" size="sm">Edit</Button>
+                      </Link>
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleDeleteDraft(draft.id, draft.title);
+                        }}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
                     </div>
-                    <Button variant="ghost" size="sm">Edit</Button>
                   </CardContent>
                 </Card>
               ))}
@@ -89,6 +135,9 @@ export default function Dashboard() {
               <CardContent className="flex flex-col items-center text-center">
                 <FileText className="h-12 w-12 text-muted-foreground/20 mb-4" />
                 <p className="text-muted-foreground">No drafts found. Start by creating a new document.</p>
+                <Link href="/generator">
+                  <Button className="mt-4">Create Your First Draft</Button>
+                </Link>
               </CardContent>
             </Card>
           )}
