@@ -1,11 +1,15 @@
 import { Trash2, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { formatCurrency, CURRENCIES } from "@/lib/currencyFormatter";
+import { calculateBillingTotals } from "@shared/billing";
 
 interface QuotationItem {
   description: string;
   quantity: number;
   unitPrice: number;
   total: number;
+  rate?: number;
+  amount?: number;
 }
 
 interface QuotationData {
@@ -21,6 +25,10 @@ interface QuotationData {
   items: QuotationItem[];
   notes: string;
   terms: string;
+  taxRate: number;
+  discountRate: number;
+  paymentInstructions: string;
+  currency: string;
 }
 
 interface QuotationProps {
@@ -36,7 +44,9 @@ export function Quotation({ data, onDataChange, logo }: QuotationProps) {
     
     // Recalculate total
     if (field === 'quantity' || field === 'unitPrice') {
-      newItems[index].total = newItems[index].quantity * newItems[index].unitPrice;
+      newItems[index].rate = newItems[index].unitPrice;
+      newItems[index].amount = newItems[index].quantity * newItems[index].unitPrice;
+      newItems[index].total = newItems[index].amount;
     }
     
     onDataChange({ ...data, items: newItems });
@@ -55,7 +65,8 @@ export function Quotation({ data, onDataChange, logo }: QuotationProps) {
     onDataChange({ ...data, items: newItems });
   };
 
-  const grandTotal = data.items.reduce((sum, item) => sum + item.total, 0);
+  const normalizedItems = data.items.map((item) => ({ ...item, rate: Number(item.rate ?? item.unitPrice ?? 0), amount: Number(item.amount ?? item.total ?? 0) }));
+  const { subtotal, discount, tax, total: grandTotal } = calculateBillingTotals(normalizedItems, data.discountRate, data.taxRate);
 
   return (
     <div className="bg-white shadow-lg mx-auto p-8 md:p-16 min-h-[1123px] w-full max-w-[794px] text-slate-800">
@@ -125,6 +136,20 @@ export function Quotation({ data, onDataChange, logo }: QuotationProps) {
                 className="text-right border-b border-gray-300 pb-1 text-sm focus:outline-none focus:border-gray-600 bg-transparent"
               />
             </div>
+            <div>
+              <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Currency</label>
+              <select
+                value={data.currency || 'USD'}
+                onChange={(e) => onDataChange({ ...data, currency: e.target.value })}
+                className="text-right border-b border-gray-300 pb-1 text-sm focus:outline-none focus:border-gray-600 bg-transparent cursor-pointer"
+              >
+                {CURRENCIES.map((curr) => (
+                  <option key={curr.code} value={curr.code}>
+                    {curr.code} ({curr.symbol})
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
       </div>
@@ -185,13 +210,13 @@ export function Quotation({ data, onDataChange, logo }: QuotationProps) {
                 <td className="py-3">
                   <input
                     type="number"
-                    value={item.unitPrice}
+                    value={item.rate ?? item.unitPrice ?? 0}
                     onChange={(e) => handleItemChange(index, 'unitPrice', parseFloat(e.target.value) || 0)}
                     className="w-full text-right border-none text-sm focus:outline-none bg-transparent"
                   />
                 </td>
                 <td className="py-3 text-right text-sm font-medium">
-                  ${item.total.toFixed(2)}
+                  {formatCurrency(item.amount ?? item.total ?? 0, data.currency || 'USD')}
                 </td>
                 <td className="py-3">
                   <button
@@ -219,12 +244,16 @@ export function Quotation({ data, onDataChange, logo }: QuotationProps) {
       {/* Total */}
       <div className="flex justify-end mb-10">
         <div className="w-64">
+          <div className="flex justify-between py-2 text-sm"><span>Subtotal:</span><span>{formatCurrency(subtotal, data.currency)}</span></div>
+          <div className="flex justify-between py-2 text-sm"><span>Discount <input type="number" min="0" max="100" value={data.discountRate || 0} onChange={(e) => onDataChange({ ...data, discountRate: Number(e.target.value) || 0 })} className="w-12 text-right border-b bg-transparent"/>%</span><span>-{formatCurrency(discount, data.currency)}</span></div>
+          <div className="flex justify-between py-2 text-sm"><span>Tax <input type="number" min="0" value={data.taxRate || 0} onChange={(e) => onDataChange({ ...data, taxRate: Number(e.target.value) || 0 })} className="w-12 text-right border-b bg-transparent"/>%</span><span>{formatCurrency(tax, data.currency)}</span></div>
           <div className="flex justify-between py-4 border-t-2 border-gray-800 text-xl font-bold">
             <span>Total Quote:</span>
-            <span className="text-primary">${grandTotal.toFixed(2)}</span>
+            <span className="text-primary">{formatCurrency(grandTotal, data.currency || 'USD')}</span>
           </div>
         </div>
       </div>
+      <div className="mb-8"><label className="block text-xs font-bold text-gray-500 uppercase mb-2">Payment Instructions</label><textarea rows={3} value={data.paymentInstructions || ""} onChange={(e) => onDataChange({ ...data, paymentInstructions: e.target.value })} className="w-full border border-gray-200 rounded p-3 text-sm"/></div>
 
       {/* Notes and Terms */}
       <div className="grid grid-cols-2 gap-8 mb-8">

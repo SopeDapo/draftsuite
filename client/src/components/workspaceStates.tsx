@@ -1,0 +1,3 @@
+import { Button } from '@/components/ui/button';
+export function WorkspaceLoading({label='Loading records'}:{label?:string}){return <div role="status" className="rounded-lg border bg-card p-6 text-sm text-muted-foreground">{label}…</div>;}
+export function WorkspaceError({description,retry}:{description:string;retry:()=>void}){return <div role="alert" className="space-y-3 rounded-lg border border-destructive/40 bg-card p-5"><h2 className="font-semibold">Something couldn't be loaded</h2><p className="text-sm text-muted-foreground">{description}</p><Button variant="outline" onClick={retry}>Retry</Button></div>;}

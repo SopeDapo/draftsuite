@@ -1,6 +1,6 @@
 import { build as esbuild } from "esbuild";
 import { build as viteBuild } from "vite";
-import { rm, readFile } from "fs/promises";
+import { rm, readFile, copyFile } from "fs/promises";
 
 // server deps to bundle to reduce openat(2) syscalls
 // which helps cold start times
@@ -37,8 +37,11 @@ async function buildAll() {
 
   console.log("building client...");
   await viteBuild();
+  // Preserve both existing client/public assets and the reviewed root SEO documents.
+  for (const name of ['robots.txt', 'sitemap.xml']) await copyFile(`public/${name}`, `dist/public/${name}`);
 
   console.log("building server...");
+  await esbuild({ entryPoints: ["server/signatures/pdfWorker.ts"], platform: "node", bundle: true, format: "esm", outfile: "dist/signature-pdf-worker.mjs", packages: "external" });
   const pkg = JSON.parse(await readFile("package.json", "utf-8"));
   const allDeps = [
     ...Object.keys(pkg.dependencies || {}),
@@ -50,14 +53,17 @@ async function buildAll() {
     entryPoints: ["server/index.ts"],
     platform: "node",
     bundle: true,
-    format: "cjs",
-    outfile: "dist/index.cjs",
+    format: "esm",
+    outfile: "dist/index.js",
     define: {
       "process.env.NODE_ENV": '"production"',
     },
     minify: true,
     external: externals,
     logLevel: "info",
+    banner: {
+      js: "import { createRequire } from 'module';import { fileURLToPath } from 'url';import { dirname } from 'path';const require = createRequire(import.meta.url);const __filename = fileURLToPath(import.meta.url);const __dirname = dirname(__filename);",
+    },
   });
 }
 

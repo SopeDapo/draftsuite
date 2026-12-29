@@ -1,6 +1,7 @@
+import { hasPro } from "../services/subscriptionPolicy";
 import type { Request, Response, NextFunction } from "express";
 import { db } from "../db";
-import { users } from "@shared/schema";
+import { users, subscriptions } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
 export async function checkSubscription(req: Request, res: Response, next: NextFunction) {
@@ -19,10 +20,12 @@ export async function checkSubscription(req: Request, res: Response, next: NextF
       return res.status(404).json({ error: "User not found" });
     }
 
-    // Attach subscription info to request
+    const [record] = await db.select().from(subscriptions).where(eq(subscriptions.userId, user.id)).limit(1);
+    const active = hasPro(record);
+    // Paid access is derived from the period, never a cached user flag.
     (req as any).subscription = {
-      tier: user.subscriptionTier || "free",
-      status: user.subscriptionStatus || "active",
+      tier: active ? "pro" : "free",
+      status: active ? "active" : "expired",
     };
 
     next();

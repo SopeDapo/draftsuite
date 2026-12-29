@@ -11,17 +11,17 @@ export function Footer() {
               <div className="bg-white text-primary p-1.5 rounded-md">
                 <FileText className="h-5 w-5" />
               </div>
-              <span className="font-serif text-xl font-bold tracking-tight">DraftSuite</span>
+              <span className="font-serif text-xl font-bold tracking-tight">ClientDocs</span>
             </div>
             <p className="text-primary-foreground/70 text-sm leading-relaxed max-w-xs">
-              Professional document toolkit for freelancers and modern businesses. Privacy-first, fast, and simple.
+              Professional client documents for freelancers and small businesses. Privacy-first, fast, and simple.
             </p>
           </div>
 
           <div>
             <h4 className="font-serif font-semibold mb-4 text-white">Product</h4>
             <ul className="space-y-2 text-sm text-primary-foreground/70">
-              <li><Link href="/generator" className="hover:text-white transition-colors">Proposal Generator</Link></li>
+              <li><Link href="/generator" className="hover:text-white transition-colors">Billing Documents</Link></li>
               <li><Link href="/pdf-tools" className="hover:text-white transition-colors">PDF Toolkit</Link></li>
               <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
             </ul>
@@ -31,8 +31,8 @@ export function Footer() {
             <h4 className="font-serif font-semibold mb-4 text-white">Company</h4>
             <ul className="space-y-2 text-sm text-primary-foreground/70">
               <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
-              <li><Link href="/blog" className="hover:text-white transition-colors">Blog</Link></li>
-              <li><Link href="/careers" className="hover:text-white transition-colors">Careers</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
+              <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
             </ul>
           </div>
 
@@ -41,13 +41,13 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-primary-foreground/70">
               <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
-              <li><Link href="/security" className="hover:text-white transition-colors">Security</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">Support</Link></li>
             </ul>
           </div>
         </div>
 
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-sm text-primary-foreground/50">
-          <p>&copy; {new Date().getFullYear()} DraftSuite. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} ClientDocs. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="hover:text-white transition-colors"><Twitter className="h-4 w-4" /></a>
             <a href="#" className="hover:text-white transition-colors"><Linkedin className="h-4 w-4" /></a>

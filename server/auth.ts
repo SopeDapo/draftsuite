@@ -1,9 +1,50 @@
 import passport from "passport";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
+import { Strategy as LocalStrategy } from "passport-local";
+import bcrypt from "bcrypt";
 import { db } from "./db";
 import { users } from "@shared/schema";
 import { eq } from "drizzle-orm";
-import type { User } from "@shared/schema";
+import { readSessionIdentity, sessionIdentity } from "./security/authLifecycle";
+
+// Configure Local Strategy (Email/Password)
+passport.use(
+  new LocalStrategy(
+    {
+      usernameField: "email",
+      passwordField: "password",
+    },
+    async (email, password, done) => {
+      try {
+        // Find user by email
+        const [user] = await db
+          .select()
+          .from(users)
+          .where(eq(users.email, email.toLowerCase()))
+          .limit(1);
+
+        if (!user) {
+          return done(null, false, { message: "Invalid email or password" });
+        }
+
+        // Check if user has a password (might be Google-only user)
+        if (!user.password) {
+          return done(null, false, { message: "Please sign in with Google" });
+        }
+
+        // Verify password
+        const isValidPassword = await bcrypt.compare(password, user.password);
+        if (!isValidPassword) {
+          return done(null, false, { message: "Invalid email or password" });
+        }
+
+        return done(null, user);
+      } catch (error) {
+        return done(error);
+      }
+    }
+  )
+);
 
 // Configure Google OAuth Strategy
 passport.use(
@@ -11,7 +52,7 @@ passport.use(
     {
       clientID: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-      callbackURL: process.env.GOOGLE_CALLBACK_URL || "http://localhost:5000/api/auth/google/callback",
+      callbackURL: process.env.GOOGLE_CALLBACK_URL || "http://localhost:8847/api/auth/google/callback",
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
@@ -58,11 +99,14 @@ passport.use(
 
 // Serialize user for session
 passport.serializeUser((user: any, done) => {
-  done(null, user.id);
+  done(null, sessionIdentity(user));
 });
 
 // Deserialize user from session
-passport.deserializeUser(async (id: string, done) => {
+passport.deserializeUser(async (value: unknown, done) => {
+  const identity = readSessionIdentity(value);
+  if (!identity) return done(null, false);
+  const id = identity.id;
   try {
     const [user] = await db
       .select()
@@ -70,7 +114,7 @@ passport.deserializeUser(async (id: string, done) => {
       .where(eq(users.id, id))
       .limit(1);
 
-    done(null, user || null);
+    done(null, user && user.authVersion === identity.version ? user : false);
   } catch (error) {
     done(error);
   }

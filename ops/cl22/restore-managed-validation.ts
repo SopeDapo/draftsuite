@@ -1,0 +1,22 @@
+/** Stage C: restore a downloaded, verified synthetic R2 recovery point only. */
+import fs from 'node:fs/promises';import {createHash} from 'node:crypto';import {spawnSync} from 'node:child_process';import pg from 'pg';import {parse} from 'dotenv';import {S3Client,GetObjectCommand} from '@aws-sdk/client-s3';
+async function main(){
+ const managed=process.argv.includes('--managed-current');const production=managed||process.argv.includes('--production-snapshot');
+ const root='/root/clientdocs-cl22-operations';const e=parse(await fs.readFile(root+(managed?'/backup.env':production?'/backup-production-preflight.env':'/backup-validation.env')));const status=JSON.parse(await fs.readFile(root+(managed?'/managed-work':production?'/production-preflight-work':'/validation-work')+'/last-success.json','utf8'));
+ if(status.validation===production||!status.point.startsWith(production?'_backups/clientdocs/':'_backups/cl22-validation/'))throw Error('Approved point required');
+ const s3=new S3Client({region:e.R2_REGION||'auto',endpoint:e.R2_ENDPOINT||`https://${e.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,forcePathStyle:true,credentials:{accessKeyId:e.R2_ACCESS_KEY_ID,secretAccessKey:e.R2_SECRET_ACCESS_KEY}});
+ const get=async(key:string)=>Buffer.from(await(await s3.send(new GetObjectCommand({Bucket:e.R2_BUCKET,Key:key}))).Body!.transformToByteArray());
+ const m=JSON.parse((await get(status.point+'manifest.json')).toString());if(m.databaseName!==(production?'draftsuite':'clientdocs_cl21_validation_20261128'))throw Error('Unexpected source');
+ const dir=await fs.mkdtemp(root+'/restore-');await fs.chmod(dir,0o700);let files=0;
+ for(const o of [m.database,...m.objects.map((x:any)=>x.backup)]){if(!o.key.startsWith(status.point))throw Error('Invalid backup key');const bytes=await get(o.key);if(createHash('sha256').update(bytes).digest('hex')!==o.sha256||bytes.length!==o.bytes)throw Error('Recovery hash mismatch');if(o===m.database)await fs.writeFile(dir+'/database.dump',bytes,{mode:0o600});else files++;}
+ let adminFile='/www/wwwroot/clientdocs/.env.production';
+ if(managed){const release=JSON.parse(await fs.readFile(root+'/release-evidence.json','utf8'));if(!/^\/root\/clientdocs-cl22-operations\/previous-\d+$/.test(release.previousPath))throw Error('Invalid protected recovery path');adminFile=release.previousPath+'/.env.production';}
+ const prod=parse(await fs.readFile(adminFile));const u=new URL(prod.DATABASE_URL);u.hostname='127.0.0.1';u.port='5432';const admin=new pg.Client({connectionString:u.toString(),ssl:false});await admin.connect();
+ const name=(production?'clientdocs_cl22_prod_restore_':'clientdocs_cl22_offsite_restore_')+Date.now();await admin.query('CREATE DATABASE '+name+' TEMPLATE template0');await admin.query('REVOKE CONNECT ON DATABASE '+name+' FROM PUBLIC');
+ const result=spawnSync('pg_restore',['--exit-on-error','--no-owner','--no-privileges','--dbname='+name,dir+'/database.dump'],{env:{...process.env,PGHOST:'127.0.0.1',PGPORT:'5432',PGUSER:decodeURIComponent(u.username),PGPASSWORD:decodeURIComponent(u.password),PGSSLMODE:'disable'},encoding:'utf8',timeout:120000});if(result.status!==0)throw Error('Isolated restore failed');
+ u.pathname='/'+name;const restored=new pg.Client({connectionString:u.toString(),ssl:false});await restored.connect();if(!production&&(await restored.query('SELECT value FROM cl21_validation_marker')).rows[0]?.value!=='synthetic-only')throw Error('Restored marker invalid');
+ const rows=(await restored.query("SELECT tablename FROM pg_tables WHERE schemaname='public'")).rows;
+ if(production)for(const {tablename:t} of rows){if(!/^[a-z_]+$/.test(t))throw Error('Unexpected table');const sql='SELECT count(*)::text AS n FROM public."'+t+'"';if((await restored.query(sql)).rows[0].n!==(await admin.query(sql)).rows[0].n)throw Error('Production table count changed; reconcile');}
+ await restored.end();await admin.end();s3.destroy();const evidence={success:true,restoreDatabase:name,tablesRestored:rows.length,fileReferencesHashVerified:files,productionModified:false,sourceObjectsDeleted:false,backupDownloadedFromR2:true,productionSnapshot:production,tableCountsCompared:production};await fs.writeFile(root+(managed?'/postrelease-managed-restore-evidence.json':production?'/managed-production-restore-evidence.json':'/managed-restore-evidence.json'),JSON.stringify(evidence),{mode:0o600});console.log(JSON.stringify(evidence));
+}
+main().catch(()=>{console.error(JSON.stringify({success:false,code:'managed_restore_failed',detailsWithheld:true}));process.exitCode=1;});

@@ -1,0 +1,31 @@
+{
+  "head": "e9693e9bec44485b381ea69c633f1d1ee84a7819",
+  "sourceDigest": "a221c5ee7364902c126c13c422600352f4b7c52f9946dc99383a13862f9a9787",
+  "artifactDigest": "14b2ebb7184be9a1b94e75fb1145a6f90b6e23b361b0742b20293216e30ae663",
+  "archive": "81fe7174383d485f79a37e5392dc6276138c9cb8aea76b3567bd6921c49ffd8b",
+  "requiredEnvironmentNames": [
+    "DATABASE_URL",
+    "DATABASE_SSL_MODE",
+    "FILE_STORAGE_PROVIDER",
+    "R2_ACCOUNT_ID",
+    "R2_BUCKET",
+    "R2_ACCESS_KEY_ID",
+    "R2_SECRET_ACCESS_KEY",
+    "REQUEST_TOKEN_ENCRYPTION_KEY",
+    "BSC_RPC_URL",
+    "CRYPTO_WALLET_USDT_BEP20",
+    "PAYPAL_MANUAL_EMAIL",
+    "SESSION_SECRET",
+    "COOKIE_DOMAIN",
+    "FRONTEND_URL",
+    "SUBSCRIPTION_PUBLIC_CHECKOUT_ENABLED",
+    "SUBSCRIPTION_PAYMENT_PILOT_USER_IDS"
+  ],
+  "productionDeployed": false,
+  "deployedAt": null,
+  "operator": null,
+  "appliedMigrationHashes": [],
+  "processStatus": null,
+  "smokeEvidence": null,
+  "ownerAuthorization": null
+}

@@ -4,15 +4,15 @@ import { z } from "zod";
 export const draftSchema = z.object({
   id: z.string(),
   title: z.string(),
-  type: z.enum(["proposal", "service-agreement", "nda", "invoice", "quotation"]),
-  data: z.record(z.any()),
+  type: z.enum(["proposal", "service-agreement", "nda", "invoice", "quotation", "receipt"]),
+  data: z.record(z.string(), z.any()),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
 
 export type Draft = z.infer<typeof draftSchema>;
 
-const STORAGE_KEY = "draftsuite_drafts";
+const STORAGE_KEY = "clientdocs_drafts";
 
 // Get all drafts from localStorage
 export function getAllDrafts(): Draft[] {

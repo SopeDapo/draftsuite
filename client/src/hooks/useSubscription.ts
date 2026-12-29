@@ -4,7 +4,7 @@ import { useAuth } from "./useAuth";
 export interface SubscriptionStatus {
   tier: "free" | "pro";
   status: "active" | "cancelled" | "expired";
-  exportsToday: number;
+  templateUsage: Record<string, number>; // Lifetime usage per template
 }
 
 export function useSubscription() {
@@ -62,6 +62,11 @@ export function useSubscription() {
   const isPro = subscription?.tier === "pro";
   const isFree = subscription?.tier === "free";
 
+  // Get usage count for a specific template
+  const getTemplateUsage = (templateType: string): number => {
+    return subscription?.templateUsage?.[templateType] || 0;
+  };
+
   return {
     subscription,
     loading,
@@ -70,5 +75,6 @@ export function useSubscription() {
     isFree,
     logExport,
     refreshStatus: fetchSubscriptionStatus,
+    getTemplateUsage,
   };
 }

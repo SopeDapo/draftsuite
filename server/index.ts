@@ -1,13 +1,38 @@
+import {installSafeDiagnostics} from './security/diagnostics';
+import {QuarantineError} from './security/uploadQuarantine';
+import {validateReleaseSecrets} from './config/releaseSecurity';
+import { privateLogPath } from "./security/requestPrivacy";
+import { limitStructuredInput } from "./security/structuredInput";
+import "./config/loadEnv";
+import { assertDurablePrivateStorage } from "./documentRequests/fileStorage";
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
+import { startReminderScheduler } from "./services/reminderScheduler";
+import { startDocumentRequestReminderScheduler } from "./services/requestReminderScheduler";
+import { startJobScheduler } from "./services/jobScheduler";
 import { createServer } from "http";
 import cors from "cors";
 import session from "express-session";
+import connectPgSimple from "connect-pg-simple";
+import pg from "pg";
+import { databaseSsl, utcPgTypes } from './config/database';
 import passport from "./auth";
+import { REQUEST_LIMITS, getCookieDomain, getRequestTokenEncryptionKey, getSessionSecret } from './config/security';
+import { enforceBrowserOrigin, privateRouteNoIndex, securityHeaders } from './middleware/security';
 
+installSafeDiagnostics();
+validateReleaseSecrets();
 const app = express();
 const httpServer = createServer(app);
+const sessionSecret = getSessionSecret();
+getRequestTokenEncryptionKey();
+const cookieDomain = getCookieDomain();
+
+// Trust proxy for production (required for cookies behind Nginx/reverse proxy)
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
 
 declare module "http" {
   interface IncomingMessage {
@@ -18,13 +43,17 @@ declare module "http" {
 // Enable CORS for all routes
 app.use(cors({
   origin: process.env.NODE_ENV === "production" 
-    ? process.env.FRONTEND_URL || "http://localhost:5000"
-    : "http://localhost:5000",
+    ? process.env.FRONTEND_URL || "http://localhost:8847"
+    : "http://localhost:8847",
   credentials: true
 }));
 
+app.use(securityHeaders);
+app.use(privateRouteNoIndex);
+app.use(['/api/email/send-document', '/api/signature-requests'], express.json({ limit: REQUEST_LIMITS.pdfJson }));
 app.use(
   express.json({
+    limit: REQUEST_LIMITS.globalJson,
     verify: (req, _res, buf) => {
       req.rawBody = buf;
     },
@@ -32,18 +61,68 @@ app.use(
 );
 
 app.use(express.urlencoded({ extended: false }));
+app.use(limitStructuredInput);
+app.use(enforceBrowserOrigin);
 
-// Session configuration
+// Security middleware: Block path traversal attempts and malformed URIs
+app.use((req, res, next) => {
+  const suspiciousPatterns = [
+    /\.\./,           // Parent directory traversal
+    /%2e%2e/i,        // URL-encoded ..
+    /%c0%af/i,        // Unicode-encoded /
+    /%252e/i,         // Double-encoded .
+    /\.\.\\/,         // Windows path traversal
+    /\.\.\//,         // Unix path traversal
+  ];
+
+  // Try to decode the path, block if it fails (malformed URI)
+  let decodedPath: string;
+  try {
+    decodedPath = decodeURIComponent(req.path);
+  } catch (e) {
+    log(`Blocked malformed URI: ${req.method}`, "security");
+    return res.status(400).json({ error: "Invalid request" });
+  }
+  
+  for (const pattern of suspiciousPatterns) {
+    if (pattern.test(req.path) || pattern.test(decodedPath)) {
+      log(`Blocked suspicious request: ${req.method}`, "security");
+      return res.status(400).json({ error: "Invalid request" });
+    }
+  }
+  
+  next();
+});
+
+// PostgreSQL session store for persistent sessions
+const PgSession = connectPgSimple(session);
+const pgPool = new pg.Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: databaseSsl(), types:utcPgTypes, options:"-c timezone=UTC",
+});
+
+// Session configuration with PostgreSQL store
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || "draftsuite-secret-key-change-in-production",
+    store: new PgSession({
+      pool: pgPool,
+      tableName: 'session', // Uses 'session' table in database
+      createTableIfMissing: process.env.NODE_ENV !== 'production', // Production schema is migration-managed.
+    }),
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
     cookie: {
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.NODE_ENV === "production", // Only require HTTPS in production
       httpOnly: true,
-      maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
+      sameSite: "lax", // Use lax for OAuth compatibility in both dev and production
+      maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days for persistent login
+      path: "/", // Ensure cookie is sent for all paths
+      domain: cookieDomain,
     },
+    name: "connect.sid", // Explicit session cookie name
+    rolling: true, // Refresh session expiry on each request
+    proxy: process.env.NODE_ENV === "production", // Trust proxy in production
   })
 );
 
@@ -64,24 +143,13 @@ export function log(message: string, source = "express") {
 
 app.use((req, res, next) => {
   const start = Date.now();
-  const path = req.path;
-  let capturedJsonResponse: Record<string, any> | undefined = undefined;
-
-  const originalResJson = res.json;
-  res.json = function (bodyJson, ...args) {
-    capturedJsonResponse = bodyJson;
-    return originalResJson.apply(res, [bodyJson, ...args]);
-  };
+  const path = privateLogPath(req.path);
 
   res.on("finish", () => {
     const duration = Date.now() - start;
-    if (path.startsWith("/api")) {
-      let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
-      if (capturedJsonResponse) {
-        logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
-      }
-
-      log(logLine);
+    // Only log errors (4xx, 5xx status codes)
+    if (path.startsWith("/api") && res.statusCode >= 400) {
+      log(`${req.method} ${path} ${res.statusCode} in ${duration}ms`);
     }
   });
 
@@ -89,13 +157,17 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  await assertDurablePrivateStorage();
   await registerRoutes(httpServer, app);
+  startReminderScheduler();
+  startDocumentRequestReminderScheduler();
+  startJobScheduler();
 
   app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
-    const message = err.message || "Internal Server Error";
+    const message = err instanceof QuarantineError ? err.message : status >= 500 ? "Internal Server Error" : "Request could not be processed";
 
-    console.error("Internal Server Error:", err);
+    console.error("Request failed", {status});
 
     if (res.headersSent) {
       return next(err);
@@ -115,18 +187,18 @@ app.use((req, res, next) => {
   }
 
   // ALWAYS serve the app on the port specified in the environment variable PORT
-  // Other ports are firewalled. Default to 5000 if not specified.
+  // Other ports are firewalled. Default to 8847 if not specified.
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
-  const port = parseInt(process.env.PORT || "5000", 10);
+  const port = parseInt(process.env.PORT || "8847", 10);
   httpServer.listen(
     {
       port,
-      host: "0.0.0.0",
+      host: process.env.HOST || "0.0.0.0",
       reusePort: false,
     },
     () => {
-      log(`serving on port ${port}`);
+      console.log(`ClientDocs server running on port ${port}`);
     },
   );
 })();

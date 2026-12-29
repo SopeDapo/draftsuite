@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import type { User } from "@shared/schema";
+import type { SafeUser as User } from "@shared/safeUser";
 
 export function useAuth() {
   const [user, setUser] = useState<User | null>(null);
@@ -19,6 +19,7 @@ export function useAuth() {
       if (response.ok) {
         const data = await response.json();
         setUser(data.user);
+        if(data.mfaRequired && window.location.pathname!=='/settings/security') window.location.replace('/settings/security');
       } else {
         setUser(null);
       }
@@ -31,7 +32,8 @@ export function useAuth() {
   };
 
   const login = () => {
-    window.location.href = "/api/auth/google";
+    const intent = new URLSearchParams(window.location.search).get("returnTo");
+    window.location.href = "/api/auth/google" + (intent && /^\/signatures(?:\/|$)/.test(intent) ? "?returnTo=" + encodeURIComponent(intent) : "");
   };
 
   const logout = async () => {

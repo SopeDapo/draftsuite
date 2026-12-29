@@ -1,4 +1,26 @@
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { PDFDocument, rgb, StandardFonts, degrees } from "pdf-lib";
+
+/**
+ * Merge multiple PDF files into one
+ */
+export async function mergePDFs(files: File[]): Promise<Blob> {
+  try {
+    const mergedPdf = await PDFDocument.create();
+
+    for (const file of files) {
+      const fileBuffer = await file.arrayBuffer();
+      const pdf = await PDFDocument.load(fileBuffer);
+      const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+      copiedPages.forEach((page) => mergedPdf.addPage(page));
+    }
+
+    const pdfBytes = await mergedPdf.save();
+    return new Blob([pdfBytes as unknown as BlobPart], { type: "application/pdf" });
+  } catch (error) {
+    console.error("Error merging PDFs:", error);
+    throw new Error("Failed to merge PDFs");
+  }
+}
 
 /**
  * Split a PDF into individual pages
@@ -16,7 +38,7 @@ export async function splitPDF(file: File): Promise<Blob[]> {
       newPdf.addPage(copiedPage);
       
       const pdfBytes = await newPdf.save();
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blob = new Blob([pdfBytes as unknown as BlobPart], { type: "application/pdf" });
       splitPdfs.push(blob);
     }
 
@@ -56,7 +78,7 @@ export async function extractPages(
     copiedPages.forEach((page) => newPdf.addPage(page));
 
     const pdfBytes = await newPdf.save();
-    return new Blob([pdfBytes], { type: "application/pdf" });
+    return new Blob([pdfBytes as unknown as BlobPart], { type: "application/pdf" });
   } catch (error) {
     console.error("Error extracting pages:", error);
     throw new Error("Failed to extract pages");
@@ -106,12 +128,12 @@ export async function addTextWatermark(
         font,
         color: rgb(color.r, color.g, color.b),
         opacity,
-        rotate: { type: 'degrees' as const, angle: rotation },
+        rotate: degrees(rotation),
       });
     });
 
     const pdfBytes = await pdfDoc.save();
-    return new Blob([pdfBytes], { type: "application/pdf" });
+    return new Blob([pdfBytes as unknown as BlobPart], { type: "application/pdf" });
   } catch (error) {
     console.error("Error adding watermark:", error);
     throw new Error("Failed to add watermark");
@@ -189,12 +211,17 @@ export async function addImageWatermark(
     });
 
     const pdfBytes = await pdfDoc.save();
-    return new Blob([pdfBytes], { type: "application/pdf" });
+    return new Blob([pdfBytes as unknown as BlobPart], { type: "application/pdf" });
   } catch (error) {
     console.error("Error adding image watermark:", error);
     throw new Error("Failed to add image watermark");
   }
 }
+
+/**
+ * Parse a page range string like "1-3, 5, 7-9" into a sorted array of 1-indexed page numbers.
+ */
+export { parsePdfPageRanges as parsePageRanges } from "../../../shared/pdfSafety";
 
 /**
  * Get PDF page count

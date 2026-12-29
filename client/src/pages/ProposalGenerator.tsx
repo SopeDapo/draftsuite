@@ -1,48 +1,84 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { DashboardLayout } from "../components/layout/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { FileText, Download, Save, Plus, Trash2, Upload, Crown, Lock } from "lucide-react";
+import { FileText, Download, Save, Plus, Trash2, Upload, Crown, Lock, Mail } from "lucide-react";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useLocation } from "wouter";
-import jsPDF from "jspdf";
-import "jspdf-autotable";
+
+
 import { useToast } from "@/hooks/use-toast";
-import { useDraftStorage, useAutoSave } from "@/hooks/useDraftStorage";
+import { ToastAction } from "@/components/ui/toast";
+import { useDraftStorage } from "@/hooks/useDraftStorage";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { UpgradePrompt } from "@/components/UpgradePrompt";
+import { SendDocumentEmailDialog } from "@/components/SendDocumentEmailDialog";
 import { ServiceAgreement } from "@/components/templates/ServiceAgreement";
 import { NDA } from "@/components/templates/NDA";
 import { Invoice } from "@/components/templates/Invoice";
 import { Quotation } from "@/components/templates/Quotation";
+import { Receipt } from "@/components/templates/Receipt";
 import { 
   TemplateType, 
   TemplateData, 
   ProposalData,
   TEMPLATES, 
-  getDefaultTemplateData 
+  getDefaultTemplateData,
+  isLegacyTemplateType
 } from "@/types/templates";
-import { canAccessTemplate, canExportToday, getRemainingExports, shouldAddWatermark } from "@/lib/featureGating";
+import { canAccessTemplate, shouldAddWatermark, getRemainingFreeExports, getTemplateAllowance } from "@/lib/featureGating";
+import { formatCurrency, formatCurrencyForPDF, convertCurrencySymbolsForPDF } from "@/lib/currencyFormatter";
+import { useBusinessProfile } from "@/hooks/useBusinessProfile";
+import { applyBusinessProfile } from "@/lib/businessProfilePrefill";
+import { calculateBillingTotals } from "@shared/billing";
+
 
 export default function ProposalGenerator() {
-  const [template, setTemplate] = useState<TemplateType>("proposal");
+  const [template, setTemplate] = useState<TemplateType>("invoice");
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const { user } = useAuth();
-  const { subscription, logExport } = useSubscription();
+  const { subscription, logExport, getTemplateUsage } = useSubscription();
   const previewRef = useRef<HTMLDivElement>(null);
   const { save: saveDraftToStorage, get: getDraft } = useDraftStorage();
   const [currentDraftId, setCurrentDraftId] = useState<string | undefined>();
+  const [currentDocumentId, setCurrentDocumentId] = useState<string | undefined>();
+  const documentIdRef = useRef<string | undefined>(undefined);
+  const saveAbortRef = useRef<AbortController | null>(null);
+  const [saveStatus, setSaveStatus] = useState<"saved" | "saving" | "error">("saved");
+  const [readyToSave, setReadyToSave] = useState(false);
+  const { profile, loading: profileLoading } = useBusinessProfile();
   const [showUpgradePrompt, setShowUpgradePrompt] = useState(false);
   const [upgradeReason, setUpgradeReason] = useState<string>("");
+  const [showEmailDialog, setShowEmailDialog] = useState(false);
+  const [lastExportedPdf, setLastExportedPdf] = useState<string | null>(null);
+  const [lastExportedTitle, setLastExportedTitle] = useState<string>("");
+  const [lastTrackingToken, setLastTrackingToken] = useState<string | null>(null);
 
-  const [data, setData] = useState<TemplateData>(getDefaultTemplateData("proposal"));
+  const [data, setData] = useState<TemplateData>(getDefaultTemplateData("invoice"));
+  const isLegacyDocument = isLegacyTemplateType(template);
   
-  // Load draft from URL parameter
+  // Server documents are canonical; local drafts remain available as recovery/migration input.
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const draftId = urlParams.get('draft');
+    const documentId = urlParams.get('document');
+
+    if (documentId) {
+      fetch(`/api/documents/${documentId}`, { credentials: "include" })
+        .then(async (response) => { if (!response.ok) throw new Error(); return response.json(); })
+        .then((document) => {
+          setTemplate(document.templateType as TemplateType);
+          setIsPaidInvoice(document.templateType === "invoice" && document.status === "paid");
+          const content = document.content || getDefaultTemplateData(document.templateType as TemplateType);
+          const { logo: storedLogo, ...editableContent } = content;
+          setData(editableContent as TemplateData); setLogo(storedLogo || null);
+          documentIdRef.current = document.id; setCurrentDocumentId(document.id); setReadyToSave(true);
+          if (document.templateType === 'invoice' && editableContent.invoiceNumber) checkInvoicePaymentStatus(editableContent.invoiceNumber);
+        })
+        .catch(() => toast({ title: "Document unavailable", description: "It may have been deleted or belongs to another account.", variant: "destructive" }));
+      return;
+    }
     
     if (draftId) {
       const draft = getDraft(draftId);
@@ -54,17 +90,69 @@ export default function ProposalGenerator() {
           setLogo((draft.data as any).logo);
         }
         toast({
-          title: "Draft loaded",
-          description: `Loaded "${draft.title}"`,
+          title: "Local recovery draft loaded",
+          description: `Loaded "${draft.title}". Saving will migrate it to your account.`,
         });
+        setReadyToSave(true);
+        
+        // Check if invoice is paid
+        if (draft.type === 'invoice' && (draft.data as any).invoiceNumber) {
+          checkInvoicePaymentStatus((draft.data as any).invoiceNumber);
+        }
       }
+      return;
     }
-  }, [getDraft, toast]);
+    if (!profileLoading) {
+      const requested = urlParams.get("template");
+      const selected: TemplateType = requested === "quotation" ? "quotation" : requested === "invoice" ? "invoice" : "invoice";
+      const base = profile ? applyBusinessProfile(selected, getDefaultTemplateData(selected), profile) : getDefaultTemplateData(selected);
+      setTemplate(selected); setLogo(profile?.logo || null);
+      const clientId = urlParams.get("client");
+      if (clientId) {
+        fetch(`/api/clients/${encodeURIComponent(clientId)}`, { credentials: "include" }).then(async response => {
+          if (!response.ok) throw new Error("Client unavailable"); const { client } = await response.json();
+          setData(selected === "quotation" ? { ...(base as any), clientName: client.name, clientAddress: client.address || "" } : { ...(base as any), billTo: client.name, billToAddress: client.address || "" });
+        }).catch(() => { setData(base); toast({ title: "Client unavailable", description: "The selected client could not be loaded.", variant: "destructive" }); }).finally(() => setReadyToSave(true));
+      } else { setData(base); setReadyToSave(true); }
+    }
+  }, [getDraft, toast, profile, profileLoading]);
+
+  // Check if invoice is marked as paid
+  const checkInvoicePaymentStatus = async (invoiceNumber: string) => {
+    try {
+      const response = await fetch(`/api/documents/payment-status?invoiceNumber=${encodeURIComponent(invoiceNumber)}`, {
+        credentials: 'include',
+      });
+      
+      if (response.ok) {
+        const { isPaid, paymentData: pData } = await response.json();
+        setIsPaidInvoice(isPaid);
+        setPaymentData(pData);
+        
+        if (isPaid) {
+          toast({
+            title: "⚠️ Paid Invoice",
+            description: "This invoice has been marked as paid and cannot be edited.",
+            variant: "destructive",
+          });
+        }
+      }
+    } catch (error) {
+      console.error('Error checking payment status:', error);
+    }
+  };
 
   const [logo, setLogo] = useState<string | null>(null);
+  const [isPaidInvoice, setIsPaidInvoice] = useState(false);
+  const [paymentData, setPaymentData] = useState<any>(null);
+  const [markAsPaidOnGenerate, setMarkAsPaidOnGenerate] = useState(false);
+  const [generatedPaymentMethod, setGeneratedPaymentMethod] = useState("Bank Transfer");
+  const [generatedPaymentReference, setGeneratedPaymentReference] = useState("");
+  const [generatedPaymentDate, setGeneratedPaymentDate] = useState(new Date().toISOString().split('T')[0]);
 
   // Handle template switching
   const handleTemplateChange = (newTemplate: TemplateType) => {
+    if(isLegacyTemplateType(newTemplate)) return; // Historical templates cannot be reset into a new document.
     // Check if user has access to this template
     if (!canAccessTemplate(user, newTemplate)) {
       setUpgradeReason(`${TEMPLATES.find(t => t.id === newTemplate)?.name} template`);
@@ -72,10 +160,14 @@ export default function ProposalGenerator() {
       return;
     }
 
+    setIsPaidInvoice(false); setPaymentData(null);
     setTemplate(newTemplate);
     setData(getDefaultTemplateData(newTemplate));
     setCurrentDraftId(undefined);
-    setLogo(null);
+    documentIdRef.current = undefined;
+    setCurrentDocumentId(undefined);
+    setData(profile ? applyBusinessProfile(newTemplate, getDefaultTemplateData(newTemplate), profile) : getDefaultTemplateData(newTemplate));
+    setLogo(profile?.logo || null);
   };
 
   const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -90,9 +182,14 @@ export default function ProposalGenerator() {
   };
 
 
-  // Save draft to localStorage
-  const handleSaveDraft = useCallback(() => {
+  const handleSaveDraft = useCallback(async (showToast = true) => {
+    if (isLegacyDocument) { if (showToast) toast({ title: "Historical document", description: "Legacy documents are read-only and can only be viewed or exported." }); return; }
+    saveAbortRef.current?.abort();
+    const controller = new AbortController();
+    saveAbortRef.current = controller;
+    setSaveStatus("saving");
     try {
+      // Keep a recoverable browser copy, but the authenticated API is the source of truth.
       const draft = saveDraftToStorage({
         id: currentDraftId,
         title: (data as any).title || (data as any).agreementId || (data as any).invoiceNumber || (data as any).quoteNumber || "Document",
@@ -100,37 +197,217 @@ export default function ProposalGenerator() {
         data: { ...data, logo },
       });
       setCurrentDraftId(draft.id);
-      toast({
-        title: "Draft saved",
-        description: "Your document has been saved locally.",
+      const title = 'title' in data ? data.title : 'invoiceNumber' in data ? `Invoice ${data.invoiceNumber}` : 'quoteNumber' in data ? `Quote ${data.quoteNumber}` : 'receiptNumber' in data ? `Receipt ${data.receiptNumber}` : 'agreementId' in data ? `${TEMPLATES.find((item) => item.id === template)?.name} ${data.agreementId}` : "Document";
+      const clientName = 'billTo' in data ? data.billTo : 'clientName' in data ? data.clientName : 'receivingParty' in data ? data.receivingParty : 'preparedFor' in data ? data.preparedFor.split('\\n')[0] : undefined;
+      const payload = { templateType: template, title, clientName, status: "draft", content: { ...data, logo }, metadata: {} };
+      const id = documentIdRef.current;
+      const response = await fetch(id ? `/api/documents/${id}` : "/api/documents", {
+        method: id ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, credentials: "include", body: JSON.stringify(payload), signal: controller.signal,
       });
+      if (!response.ok) throw new Error("Server save failed");
+      const saved = await response.json();
+      documentIdRef.current = saved.id; setCurrentDocumentId(saved.id); setSaveStatus("saved");
+      if (!id && saved.content) { const { logo: savedLogo, ...savedContent } = saved.content; setData(savedContent as TemplateData); if (savedLogo) setLogo(savedLogo); }
+      if (!id) window.history.replaceState({}, "", `/generator?document=${saved.id}`);
+      if (showToast) toast({ title: "Document saved", description: "Your editable document is saved to your account." });
+      return saved.id as string;
     } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setSaveStatus("error");
       toast({
-        title: "Error",
-        description: "Failed to save draft. Please try again.",
+        title: "Save failed",
+        description: "Your local recovery copy is available. Try the server save again.",
         variant: "destructive",
       });
     }
-  }, [data, logo, currentDraftId, saveDraftToStorage, toast]);
+  }, [data, logo, currentDraftId, saveDraftToStorage, toast, template, isLegacyDocument]);
 
-  // Auto-save every 30 seconds
-  useAutoSave({ data, logo }, handleSaveDraft, 30000);
+  useEffect(() => {
+    if (!readyToSave || template === "receipt" || isLegacyDocument || isPaidInvoice) return;
+    setSaveStatus("saving");
+    const timer = window.setTimeout(() => { void handleSaveDraft(false); }, 1500);
+    return () => window.clearTimeout(timer);
+  }, [data, logo, readyToSave, handleSaveDraft, isLegacyDocument, isPaidInvoice]);
 
-  const exportPDF = async () => {
-    // Check export limits for free users
-    if (subscription && !canExportToday(user, subscription.exportsToday)) {
-      const remaining = getRemainingExports(user, subscription.exportsToday);
-      setUpgradeReason("Daily export limit reached");
-      setShowUpgradePrompt(true);
+  // Handle sending document via email
+  const handleSendEmail = async (recipientEmail: string, message: string): Promise<boolean> => {
+    if (!lastExportedPdf) {
       toast({
-        title: "Export limit reached",
-        description: `You've used all ${subscription.exportsToday} exports today. Upgrade to Pro for unlimited exports.`,
+        title: "No document to send",
+        description: "Please export the document first.",
         variant: "destructive",
       });
-      return;
+      return false;
     }
 
     try {
+      const response = await fetch("/api/email/send-document", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          recipientEmail,
+          message,
+          documentTitle: lastExportedTitle,
+          documentType: TEMPLATES.find(t => t.id === template)?.name || template,
+          pdfBase64: lastExportedPdf,
+          trackingToken: lastTrackingToken,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send email");
+      }
+
+      return true;
+    } catch (error) {
+      console.error("Error sending email:", error);
+      return false;
+    }
+  };
+
+  // Auto-track document in database when exported
+  const trackDocument = async (documentData: any, templateType: string): Promise<{ id: string; trackingToken: string | null } | null> => {
+    try {
+      if (isLegacyTemplateType(templateType as TemplateType)) return documentIdRef.current ? { id: documentIdRef.current, trackingToken: null } : null;
+      if (documentIdRef.current) {
+        if (templateType === "receipt" || (templateType === "invoice" && isPaidInvoice)) return { id: documentIdRef.current, trackingToken: null };
+        if (templateType === "invoice" && markAsPaidOnGenerate && generatedPaymentReference.trim()) {
+          const paidResponse = await fetch(`/api/billing/invoices/${documentIdRef.current}/pay`, { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include", body: JSON.stringify({ paymentMethod: generatedPaymentMethod, paymentReference: generatedPaymentReference.trim(), paidAt: new Date(generatedPaymentDate).toISOString() }) });
+          if (paidResponse.ok) { const paid = await paidResponse.json(); return { id: paid.id, trackingToken: paid.trackingToken || null }; }
+        }
+        const response = await fetch(`/api/documents/${documentIdRef.current}`, {
+          method: "PATCH", headers: { "Content-Type": "application/json" }, credentials: "include",
+          body: JSON.stringify({ status: "sent", content: { ...documentData, logo } }),
+        });
+        if (response.ok) { const updated = await response.json(); return { id: updated.id, trackingToken: updated.trackingToken || null }; }
+        return null;
+      }
+      let title = "";
+      let clientName = "";
+      let amount = "";
+      let dueDate = null;
+      let documentNumber = "";
+
+      if (templateType === "proposal" && "title" in documentData) {
+        title = documentData.title;
+        clientName = documentData.clientName;
+        amount = documentData.budget;
+        documentNumber = documentData.id;
+      } else if (templateType === "invoice" && "invoiceNumber" in documentData) {
+        title = `Invoice ${documentData.invoiceNumber}`;
+        clientName = documentData.billTo;
+        const subtotal = documentData.items.reduce((sum: number, item: any) => sum + item.amount, 0);
+        const tax = subtotal * (documentData.taxRate / 100);
+        amount = formatCurrency(subtotal + tax, documentData.currency || 'USD');
+        dueDate = documentData.dueDate;
+        documentNumber = documentData.invoiceNumber;
+      } else if (templateType === "quotation" && "quoteNumber" in documentData) {
+        title = `Quote ${documentData.quoteNumber}`;
+        clientName = documentData.clientName;
+        const total = documentData.items.reduce((sum: number, item: any) => sum + item.total, 0);
+        amount = formatCurrency(total, documentData.currency || 'USD');
+        dueDate = documentData.validUntil;
+        documentNumber = documentData.quoteNumber;
+      } else if (templateType === "service-agreement" && "agreementTitle" in documentData) {
+        title = documentData.agreementTitle;
+        clientName = documentData.clientName;
+        documentNumber = documentData.agreementNumber;
+      } else if (templateType === "nda" && "partyA" in documentData) {
+        title = `NDA - ${documentData.partyA} & ${documentData.partyB}`;
+        clientName = documentData.partyB;
+        documentNumber = documentData.ndaId;
+      }
+
+      // Check if document is already tracked (prevent duplicates)
+      if (documentNumber) {
+        const checkResponse = await fetch(`/api/documents/check-exists?documentNumber=${encodeURIComponent(documentNumber)}&templateType=${templateType}`, {
+          credentials: "include",
+        });
+        
+        if (checkResponse.ok) {
+          const { exists } = await checkResponse.json();
+          if (exists) {
+            console.log(`Document ${documentNumber} is already tracked, skipping duplicate creation`);
+            return null; // Document already tracked, don't create duplicate
+          }
+        }
+      }
+
+      // Validate and convert dueDate
+      let validDueDate = null;
+      if (dueDate) {
+        const dateObj = new Date(dueDate);
+        if (!isNaN(dateObj.getTime())) {
+          validDueDate = dateObj.toISOString();
+        }
+      }
+
+      // Determine status and payment data for invoices marked as paid
+      let documentStatus = "sent";
+      let paidAt = null;
+      let paymentMethod = null;
+      let paymentReference = null;
+      let completedAt = null;
+
+      if (templateType === "invoice" && markAsPaidOnGenerate && generatedPaymentReference) {
+        documentStatus = "paid";
+        paidAt = new Date(generatedPaymentDate).toISOString();
+        paymentMethod = generatedPaymentMethod;
+        paymentReference = generatedPaymentReference;
+        completedAt = paidAt;
+      }
+
+      const response = await fetch("/api/documents", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          templateType,
+          title,
+          clientName,
+          amount,
+          status: documentStatus,
+          dueDate: validDueDate,
+          paidAt,
+          paymentMethod,
+          paymentReference,
+          completedAt,
+          metadata: { documentNumber },
+          content: { ...documentData, logo },
+        }),
+        credentials: "include",
+      });
+
+      if (response.ok) {
+        const newDocument = await response.json();
+        return { id: newDocument.id, trackingToken: newDocument.trackingToken || null };
+      }
+    } catch (error) {
+      console.error("Failed to track document:", error);
+    }
+    return null;
+  };
+
+  const exportPDF = async (forceExport = false) => {
+    try {
+      if(isLegacyDocument&&!documentIdRef.current)throw new Error("An existing historical document is required for legacy export");
+      // Check if user has remaining free exports BEFORE generating PDF
+      const currentUsage = getTemplateUsage(template);
+      const remaining = getRemainingFreeExports(user, template, currentUsage);
+      
+      // If user is free tier and has no remaining exports, show blocking modal
+      if (!forceExport && user?.subscriptionTier === "free" && remaining === 0) {
+        setUpgradeReason("export limit");
+        setShowUpgradePrompt(true);
+        return;
+      }
+      if (template !== "receipt" && !isLegacyDocument && !isPaidInvoice) await handleSaveDraft(false);
+      
+      const [{ default: jsPDF }, { renderBillingPdf }] = await Promise.all([import("jspdf"), import("@/lib/billingPdf")]);
+      const { applyPlugin } = await import("jspdf-autotable");
+      applyPlugin(jsPDF);
       const pdf = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
@@ -143,6 +420,7 @@ export default function ProposalGenerator() {
         if ('agreementId' in data) return data.agreementId;
         if ('invoiceNumber' in data) return data.invoiceNumber;
         if ('quoteNumber' in data) return data.quoteNumber;
+        if ('receiptNumber' in data) return data.receiptNumber;
         return 'document';
       };
 
@@ -172,11 +450,42 @@ export default function ProposalGenerator() {
         }
       };
 
+      // Helper to add PAID watermark to invoice
+      const addPaidWatermark = (paymentData?: { paidAt: string; paymentMethod: string; paymentReference: string }) => {
+        if (!paymentData) return;
+
+        // Add diagonal PAID watermark
+        pdf.setTextColor(34, 197, 94); // Green color
+        pdf.setFontSize(80);
+        pdf.setFont('helvetica', 'bold');
+        
+        // Save current state
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        
+        // Add rotated PAID text in center
+        pdf.saveGraphicsState();
+        pdf.setGState(new (pdf as any).GState({ opacity: 0.1 }));
+        
+        // Rotate and position text
+        const centerX = pageWidth / 2;
+        const centerY = pageHeight / 2;
+        pdf.text('PAID', centerX, centerY, { 
+          align: 'center',
+          angle: 45
+        });
+        
+        pdf.restoreGraphicsState();
+        pdf.setTextColor(0, 0, 0); // Reset to black
+      };
+
       let yPos = 20;
       addLogo(yPos);
 
       // Template-specific PDF generation
-      if (template === 'proposal' && 'title' in data) {
+      if (template === "invoice" || template === "quotation" || template === "receipt") {
+        renderBillingPdf(pdf, template, { ...data, status: isPaidInvoice || markAsPaidOnGenerate ? "paid" : undefined });
+      } else if (template === 'proposal' && 'title' in data) {
         const proposalData = data as ProposalData;
         
         // Header
@@ -365,12 +674,18 @@ export default function ProposalGenerator() {
         yPos += 5;
         pdf.text(`Duration: ${ndaData.duration}`, 15, yPos);
         
-      } else if (template === 'invoice' && 'invoiceNumber' in data) {
+      } else if ((template as TemplateType) === 'invoice' && 'invoiceNumber' in data) {
         const invoiceData = data as any;
         
+        // Add logo on the left if available
+        if (logo) {
+          addLogo(yPos);
+        }
+        
+        // Header with Invoice title and details
         pdf.setFontSize(24);
         pdf.setFont('helvetica', 'bold');
-        pdf.text('INVOICE', 15, yPos + 5);
+        pdf.text('INVOICE', 105, yPos + 5, { align: 'center' });
         
         pdf.setFontSize(10);
         pdf.setFont('helvetica', 'normal');
@@ -378,37 +693,77 @@ export default function ProposalGenerator() {
         pdf.text(`Date: ${invoiceData.date}`, 200, yPos + 5, { align: 'right' });
         pdf.text(`Due: ${invoiceData.dueDate}`, 200, yPos + 10, { align: 'right' });
         
-        yPos += 25;
+        yPos += 30;
         
+        // Store starting position for both columns
+        const fromStartY = yPos;
+        
+        // FROM section (left side) - max width 90mm to prevent overlap
         pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(9);
         pdf.text('FROM:', 15, yPos);
-        pdf.text('BILL TO:', 110, yPos);
         yPos += 5;
         
         pdf.setFont('helvetica', 'normal');
-        pdf.text(invoiceData.billFrom, 15, yPos);
-        pdf.text(invoiceData.billTo, 110, yPos);
-        yPos += 5;
+        pdf.setFontSize(10);
         
-        const fromLines = invoiceData.billFromAddress.split('\n');
-        const toLines = invoiceData.billToAddress.split('\n');
-        fromLines.forEach((line: string, i: number) => {
-          pdf.text(line, 15, yPos + (i * 4));
+        // Wrap company name if too long
+        const fromNameLines = pdf.splitTextToSize(invoiceData.billFrom, 90);
+        fromNameLines.forEach((line: string, i: number) => {
+          pdf.text(line, 15, yPos + (i * 5));
         });
-        toLines.forEach((line: string, i: number) => {
-          pdf.text(line, 110, yPos + (i * 4));
+        yPos += fromNameLines.length * 5;
+        
+        // Wrap each address line if too long
+        const fromAddressLines = invoiceData.billFromAddress.split('\n');
+        fromAddressLines.forEach((line: string) => {
+          const wrappedLines = pdf.splitTextToSize(line, 90);
+          wrappedLines.forEach((wrappedLine: string) => {
+            pdf.text(wrappedLine, 15, yPos);
+            yPos += 5;
+          });
         });
-        yPos += Math.max(fromLines.length, toLines.length) * 4 + 15;
+        
+        // BILL TO section (right side) - start at same Y position
+        let billToYPos = fromStartY;
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(9);
+        pdf.text('BILL TO:', 110, billToYPos);
+        billToYPos += 5;
+        
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(10);
+        
+        // Wrap client name if too long
+        const toNameLines = pdf.splitTextToSize(invoiceData.billTo, 90);
+        toNameLines.forEach((line: string, i: number) => {
+          pdf.text(line, 110, billToYPos + (i * 5));
+        });
+        billToYPos += toNameLines.length * 5;
+        
+        // Wrap each address line if too long
+        const toAddressLines = invoiceData.billToAddress.split('\n');
+        toAddressLines.forEach((line: string) => {
+          const wrappedLines = pdf.splitTextToSize(line, 90);
+          wrappedLines.forEach((wrappedLine: string) => {
+            pdf.text(wrappedLine, 110, billToYPos);
+            billToYPos += 5;
+          });
+        });
+        
+        // Use the maximum height of both sections
+        yPos = Math.max(yPos, billToYPos) + 10;
         
         // Items table
+        const invoiceCurrency = invoiceData.currency || 'USD';
         (pdf as any).autoTable({
           startY: yPos,
           head: [['Description', 'Qty', 'Rate', 'Amount']],
           body: invoiceData.items.map((item: any) => [
             item.description,
             item.quantity,
-            `$${item.rate.toFixed(2)}`,
-            `$${item.amount.toFixed(2)}`
+            formatCurrencyForPDF(item.rate, invoiceCurrency),
+            formatCurrencyForPDF(item.amount, invoiceCurrency)
           ]),
           theme: 'grid',
           headStyles: { fillColor: [59, 130, 246] },
@@ -416,18 +771,116 @@ export default function ProposalGenerator() {
         
         yPos = (pdf as any).lastAutoTable.finalY + 10;
         
-        const subtotal = invoiceData.items.reduce((sum: number, item: any) => sum + item.amount, 0);
-        const tax = subtotal * (invoiceData.taxRate / 100);
-        const total = subtotal + tax;
+        const { subtotal, discount, tax, total } = calculateBillingTotals(invoiceData.items, invoiceData.discountRate, invoiceData.taxRate);
         
-        pdf.text(`Subtotal: $${subtotal.toFixed(2)}`, 200, yPos, { align: 'right' });
+        pdf.text(`Subtotal: ${formatCurrencyForPDF(subtotal, invoiceCurrency)}`, 200, yPos, { align: 'right' });
         yPos += 5;
-        pdf.text(`Tax (${invoiceData.taxRate}%): $${tax.toFixed(2)}`, 200, yPos, { align: 'right' });
+        pdf.text(`Discount (${invoiceData.discountRate || 0}%): -${formatCurrencyForPDF(discount, invoiceCurrency)}`, 200, yPos, { align: 'right' });
+        yPos += 5;
+        pdf.text(`Tax (${invoiceData.taxRate}%): ${formatCurrencyForPDF(tax, invoiceCurrency)}`, 200, yPos, { align: 'right' });
         yPos += 5;
         pdf.setFont('helvetica', 'bold');
-        pdf.text(`Total: $${total.toFixed(2)}`, 200, yPos, { align: 'right' });
+        pdf.text(`Total: ${formatCurrencyForPDF(total, invoiceCurrency)}`, 200, yPos, { align: 'right' });
         
-      } else if (template === 'quotation' && 'quoteNumber' in data) {
+        // Add Notes section if present
+        if (invoiceData.notes && invoiceData.notes.trim()) {
+          yPos += 15;
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(10);
+          pdf.text('NOTES', 15, yPos);
+          yPos += 6;
+          
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(9);
+          const pdfSafeNotes = convertCurrencySymbolsForPDF(invoiceData.notes, invoiceCurrency);
+          const notesLines = pdf.splitTextToSize(pdfSafeNotes, 180);
+          notesLines.forEach((line: string) => {
+            if (yPos > 280) {
+              pdf.addPage();
+              yPos = 20;
+            }
+            pdf.text(line, 15, yPos);
+            yPos += 4.5;
+          });
+        }
+
+        // Add payment details if invoice is paid (from tracking) or marked as paid on generate
+        const isPaidForPDF = (invoiceData.paidAt && invoiceData.paymentReference) || markAsPaidOnGenerate;
+        const pdfPaymentData = markAsPaidOnGenerate ? {
+          paidAt: generatedPaymentDate,
+          paymentMethod: generatedPaymentMethod,
+          paymentReference: generatedPaymentReference
+        } : {
+          paidAt: invoiceData.paidAt,
+          paymentMethod: invoiceData.paymentMethod,
+          paymentReference: invoiceData.paymentReference,
+          paymentNotes: invoiceData.paymentNotes
+        };
+
+        if (isPaidForPDF && pdfPaymentData.paymentReference) {
+          yPos += 15;
+          
+          // Add PAID stamp box
+          pdf.setDrawColor(34, 197, 94); // Green border
+          pdf.setFillColor(240, 253, 244); // Light green background
+          pdf.roundedRect(15, yPos, 180, 30, 2, 2, 'FD');
+          
+          yPos += 7;
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(12);
+          pdf.setTextColor(34, 197, 94); // Green text
+          pdf.text('✓ PAYMENT RECEIVED', 20, yPos);
+          
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(9);
+          pdf.setTextColor(0, 0, 0); // Black text
+          yPos += 6;
+          
+          const paidDate = new Date(pdfPaymentData.paidAt).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+          pdf.text(`Payment Date: ${paidDate}`, 20, yPos);
+          yPos += 5;
+          pdf.text(`Payment Method: ${pdfPaymentData.paymentMethod || 'N/A'}`, 20, yPos);
+          yPos += 5;
+          pdf.text(`Payment Reference: ${pdfPaymentData.paymentReference}`, 20, yPos);
+          yPos += 5;
+          
+          if (pdfPaymentData.paymentNotes && pdfPaymentData.paymentNotes.trim()) {
+            const notesLines = pdf.splitTextToSize(`Notes: ${pdfPaymentData.paymentNotes}`, 170);
+            notesLines.forEach((line: string, i: number) => {
+              pdf.text(line, 20, yPos + (i * 4));
+            });
+            yPos += notesLines.length * 4 + 3;
+          }
+          
+          // Add thank you message
+          pdf.setFont('helvetica', 'italic');
+          pdf.setFontSize(8);
+          pdf.setTextColor(100, 100, 100); // Gray text
+          pdf.text('This invoice has been paid in full. Thank you for your business!', 20, yPos);
+          pdf.setTextColor(0, 0, 0); // Reset to black
+          
+          // Add PAID watermark
+          addPaidWatermark(pdfPaymentData);
+        }
+        
+      } else if ((template as TemplateType) === 'receipt' && 'receiptNumber' in data) {
+        const receipt = data as any; const currency = receipt.currency || 'USD';
+        if (logo) addLogo(yPos);
+        pdf.setFont('helvetica', 'bold'); pdf.setFontSize(26); pdf.text('RECEIPT', 200, yPos + 5, { align: 'right' });
+        pdf.setFontSize(10); pdf.text(receipt.receiptNumber, 200, yPos + 12, { align: 'right' }); yPos += 30;
+        pdf.setFontSize(12); pdf.text(receipt.businessName || '', 15, yPos); yPos += 6; pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9);
+        for (const line of pdf.splitTextToSize(receipt.businessAddress || '', 90)) { pdf.text(line, 15, yPos); yPos += 4.5; }
+        yPos += 10; pdf.setFont('helvetica', 'bold'); pdf.text('RECEIVED FROM', 15, yPos); yPos += 6; pdf.setFont('helvetica', 'normal');
+        for (const line of pdf.splitTextToSize(`${receipt.clientName || ''}\\n${receipt.clientAddress || ''}`, 180)) { pdf.text(line, 15, yPos); yPos += 4.5; }
+        yPos += 12; pdf.setFillColor(240, 253, 244); pdf.setDrawColor(34, 197, 94); pdf.roundedRect(15, yPos, 180, 28, 2, 2, 'FD');
+        pdf.setFont('helvetica', 'bold'); pdf.setFontSize(10); pdf.text('AMOUNT PAID', 105, yPos + 8, { align: 'center' }); pdf.setFontSize(22); pdf.text(formatCurrencyForPDF(receipt.amountPaid || 0, currency), 105, yPos + 20, { align: 'center' }); yPos += 40;
+        pdf.setFontSize(10); pdf.text(`Payment date: ${receipt.paymentDate || ''}`, 15, yPos); yPos += 6; pdf.text(`Payment method: ${receipt.paymentMethod || ''}`, 15, yPos); yPos += 6; pdf.text(`Reference: ${receipt.paymentReference || '—'}`, 15, yPos); yPos += 6; pdf.text(`Related invoice: ${receipt.relatedInvoiceNumber || ''}`, 15, yPos); yPos += 12;
+        pdf.setFont('helvetica', 'normal'); for (const line of pdf.splitTextToSize(receipt.notes || '', 180)) { if (yPos > 280) { pdf.addPage(); yPos = 20; } pdf.text(line, 15, yPos); yPos += 4.5; }
+      } else if ((template as TemplateType) === 'quotation' && 'quoteNumber' in data) {
         const quoteData = data as any;
         
         pdf.setFontSize(24);
@@ -457,14 +910,15 @@ export default function ProposalGenerator() {
         yPos += 15;
         
         // Items table
+        const quoteCurrency = quoteData.currency || 'USD';
         (pdf as any).autoTable({
           startY: yPos,
           head: [['Item/Service', 'Qty', 'Unit Price', 'Total']],
           body: quoteData.items.map((item: any) => [
             item.description,
             item.quantity,
-            `$${item.unitPrice.toFixed(2)}`,
-            `$${item.total.toFixed(2)}`
+            formatCurrencyForPDF(item.rate ?? item.unitPrice, quoteCurrency),
+            formatCurrencyForPDF(item.amount ?? item.total, quoteCurrency)
           ]),
           theme: 'grid',
           headStyles: { fillColor: [59, 130, 246] },
@@ -472,15 +926,63 @@ export default function ProposalGenerator() {
         
         yPos = (pdf as any).lastAutoTable.finalY + 10;
         
-        const grandTotal = quoteData.items.reduce((sum: number, item: any) => sum + item.total, 0);
+        const quoteTotals = calculateBillingTotals(quoteData.items.map((item: any) => ({ ...item, rate: item.rate ?? item.unitPrice })), quoteData.discountRate, quoteData.taxRate);
         
         pdf.setFontSize(14);
         pdf.setFont('helvetica', 'bold');
-        pdf.text(`Total Quote: $${grandTotal.toFixed(2)}`, 200, yPos, { align: 'right' });
+        pdf.setFontSize(10); pdf.text(`Subtotal: ${formatCurrencyForPDF(quoteTotals.subtotal, quoteCurrency)}`, 200, yPos, { align: 'right' }); yPos += 5;
+        pdf.text(`Discount (${quoteData.discountRate || 0}%): -${formatCurrencyForPDF(quoteTotals.discount, quoteCurrency)}`, 200, yPos, { align: 'right' }); yPos += 5;
+        pdf.text(`Tax (${quoteData.taxRate || 0}%): ${formatCurrencyForPDF(quoteTotals.tax, quoteCurrency)}`, 200, yPos, { align: 'right' }); yPos += 5;
+        pdf.setFontSize(14); pdf.text(`Total Quote: ${formatCurrencyForPDF(quoteTotals.total, quoteCurrency)}`, 200, yPos, { align: 'right' });
+        
+        // Add Notes and Terms sections if present
+        yPos += 15;
+        
+        if (quoteData.notes && quoteData.notes.trim()) {
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(10);
+          pdf.text('NOTES', 15, yPos);
+          yPos += 6;
+          
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(9);
+          const pdfSafeNotes = convertCurrencySymbolsForPDF(quoteData.notes, quoteCurrency);
+          const notesLines = pdf.splitTextToSize(pdfSafeNotes, 85);
+          notesLines.forEach((line: string) => {
+            if (yPos > 280) {
+              pdf.addPage();
+              yPos = 20;
+            }
+            pdf.text(line, 15, yPos);
+            yPos += 4.5;
+          });
+        }
+        
+        if (quoteData.terms && quoteData.terms.trim()) {
+          let termsYPos = (pdf as any).lastAutoTable.finalY + 25;
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(10);
+          pdf.text('TERMS & CONDITIONS', 110, termsYPos);
+          termsYPos += 6;
+          
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(9);
+          const pdfSafeTerms = convertCurrencySymbolsForPDF(quoteData.terms, quoteCurrency);
+          const termsLines = pdf.splitTextToSize(pdfSafeTerms, 85);
+          termsLines.forEach((line: string) => {
+            if (termsYPos > 280) {
+              pdf.addPage();
+              termsYPos = 20;
+            }
+            pdf.text(line, 110, termsYPos);
+            termsYPos += 4.5;
+          });
+        }
       }
 
-      // Add watermark for free users
-      if (shouldAddWatermark(user)) {
+      // Add watermark for free users who exhausted their template allowance
+      // currentUsage already declared at top of function
+      if (shouldAddWatermark(user, template, currentUsage)) {
         const pageCount = pdf.getNumberOfPages();
         pdf.setFontSize(40);
         pdf.setTextColor(200, 200, 200);
@@ -489,7 +991,7 @@ export default function ProposalGenerator() {
           pdf.setPage(i);
           pdf.saveGraphicsState();
           pdf.setGState(new (pdf as any).GState({ opacity: 0.1 }));
-          pdf.text('DRAFTSUITE FREE', 105, 150, {
+          pdf.text('CLIENTDOCS FREE', 105, 150, {
             align: 'center',
             angle: 45,
           });
@@ -497,19 +999,50 @@ export default function ProposalGenerator() {
         }
       }
 
-      pdf.save(`${getFilename().replace(/\s+/g, '-').toLowerCase()}.pdf`);
+      const filename = `${getFilename().replace(/\s+/g, '-').toLowerCase()}.pdf`;
+      
+      // Save PDF to file
+      pdf.save(filename);
+
+      // Capture PDF as base64 for potential email sending
+      const pdfBase64 = pdf.output('dataurlstring');
+      setLastExportedPdf(pdfBase64);
+      setLastExportedTitle(getFilename());
 
       // Log export for tracking
       await logExport(template);
 
-      const remaining = getRemainingExports(user, (subscription?.exportsToday || 0) + 1);
-      const exportMessage = remaining === -1 
-        ? "Your document has been exported as PDF."
-        : `Exported! You have ${remaining} exports remaining today.`;
+      // Auto-track document in database for follow-ups
+      const tracked = await trackDocument(data, template);
+      if (tracked?.trackingToken) {
+        setLastTrackingToken(tracked.trackingToken);
+      } else {
+        setLastTrackingToken(null);
+      }
+
+      const newUsage = currentUsage + 1;
+      const remainingAfterExport = getRemainingFreeExports(user, template, newUsage);
+      const allowance = getTemplateAllowance(template);
+      
+      let exportMessage = "Your document has been exported as PDF.";
+      if (user?.subscriptionTier === "free") {
+        if (remainingAfterExport > 0) {
+          exportMessage = `Exported! You have ${remainingAfterExport} free ${template} exports remaining (${newUsage}/${allowance} used).`;
+        } else if (newUsage === allowance) {
+          exportMessage = `Exported! You've used all ${allowance} free ${template} exports. Future exports will have watermarks.`;
+        } else {
+          exportMessage = `Exported with watermark. Upgrade to Pro for watermark-free exports.`;
+        }
+      }
 
       toast({
         title: "Success!",
         description: exportMessage,
+        action: (
+          <ToastAction altText="Send to client" onClick={() => setShowEmailDialog(true)}>
+            Send to Client
+          </ToastAction>
+        ),
       });
     } catch (error) {
       console.error("PDF Export Error:", error);
@@ -522,10 +1055,8 @@ export default function ProposalGenerator() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background font-sans">
-      <Navbar />
-      
-      <main className="flex-1 container mx-auto px-4 py-8">
+    <DashboardLayout>
+      <div className="space-y-6">
         {/* Subscription Status Banner */}
         {subscription && subscription.tier === "free" && (
           <Card className="mb-6 border-primary/20 bg-primary/5">
@@ -537,7 +1068,15 @@ export default function ProposalGenerator() {
                 <div>
                   <p className="font-medium text-sm">Free Plan</p>
                   <p className="text-xs text-muted-foreground">
-                    {getRemainingExports(user, subscription.exportsToday)} exports remaining today
+                    {(() => {
+                      const currentUsage = getTemplateUsage(template);
+                      const remaining = getRemainingFreeExports(user, template, currentUsage);
+                      const allowance = getTemplateAllowance(template);
+                      if (remaining > 0) {
+                        return `${remaining} free ${template} exports remaining (${currentUsage}/${allowance} used)`;
+                      }
+                      return `All free ${template} exports used. Watermarks will be applied.`;
+                    })()}
                   </p>
                 </div>
               </div>
@@ -549,33 +1088,68 @@ export default function ProposalGenerator() {
           </Card>
         )}
 
+        {/* Paid Invoice Warning Banner */}
+        {isPaidInvoice && (
+          <Card className="border-green-500 bg-green-50 dark:bg-green-950">
+            <CardContent className="p-4 flex items-center gap-3">
+              <div className="h-10 w-10 rounded-full bg-green-500 flex items-center justify-center">
+                <Lock className="h-5 w-5 text-white" />
+              </div>
+              <div className="flex-1">
+                <p className="font-semibold text-green-900 dark:text-green-100">✓ PAID INVOICE - READ ONLY</p>
+                <p className="text-sm text-green-700 dark:text-green-300">
+                  This invoice has been marked as paid on {paymentData?.paidAt ? new Date(paymentData.paidAt).toLocaleDateString() : 'N/A'}. 
+                  Editing is disabled to prevent fraud. Reference: {paymentData?.paymentReference || 'N/A'}
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
           <div>
-             <h1 className="text-3xl font-serif font-bold text-primary">Document Generator</h1>
-             <p className="text-muted-foreground mt-1">Create professional documents in minutes.</p>
+             <h1 className="text-3xl font-serif font-bold text-primary">Billing Document Generator</h1>
+             <p className="text-muted-foreground mt-1">Create quotations and invoices. Receipts come from paid invoices.</p>
           </div>
           <div className="flex gap-3">
-             <Button variant="outline" className="gap-2" onClick={handleSaveDraft}>
+             <span className={`self-center text-sm ${saveStatus === "error" ? "text-destructive" : "text-muted-foreground"}`} aria-live="polite">
+               {saveStatus === "saving" ? "Saving…" : saveStatus === "error" ? "Save error" : "Saved"}
+             </span>
+             <Button 
+               variant="outline" 
+               className="gap-2" 
+               onClick={() => void handleSaveDraft(true)}
+               disabled={isPaidInvoice || template === "receipt" || isLegacyDocument}
+               title={isLegacyDocument ? "Historical legacy documents are read-only" : isPaidInvoice ? "Cannot edit paid invoice" : "Save as draft"}
+             >
                <Save className="h-4 w-4" /> Save Draft
              </Button>
-             <Button className="gap-2" onClick={exportPDF}>
+             <Button 
+               className="gap-2" 
+               onClick={() => exportPDF()}
+               disabled={isPaidInvoice}
+               title={isPaidInvoice ? "Cannot export - invoice is locked" : "Export to PDF"}
+             >
                <Download className="h-4 w-4" /> Export PDF
              </Button>
           </div>
         </div>
 
+        {isLegacyDocument && <Card className="mb-6 border-amber-300 bg-amber-50 dark:bg-amber-950/20"><CardContent className="p-4"><strong>Historical document — read-only</strong><p className="text-sm text-muted-foreground">This legacy document remains available to view and export, but it cannot be edited, duplicated, or created again.</p></CardContent></Card>}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Sidebar / Controls */}
           <div className="lg:col-span-3 space-y-6">
              <Card>
                <CardContent className="p-4 pt-6">
-                 <h3 className="font-semibold mb-4 text-sm uppercase tracking-wider text-muted-foreground">Select Template</h3>
+                 <h3 className="font-semibold mb-1 text-sm uppercase tracking-wider text-muted-foreground">Billing Documents</h3>
+                 <p className="text-xs text-muted-foreground mb-4">Create a quotation or invoice. Receipts are generated from paid invoices.</p>
                 <div className="space-y-2">
-                  {TEMPLATES.map((t) => {
+                  {TEMPLATES.filter((t) => ["quotation", "invoice"].includes(t.id) || t.id === template).map((t) => {
                     const hasAccess = canAccessTemplate(user, t.id);
                     return (
                       <button
                         key={t.id}
+                        disabled={isLegacyTemplateType(t.id)}
                         onClick={() => handleTemplateChange(t.id)}
                         className={`w-full text-left px-3 py-2 rounded-md text-sm font-medium transition-colors relative ${
                           template === t.id
@@ -612,6 +1186,7 @@ export default function ProposalGenerator() {
                       <label className="text-xs font-medium text-muted-foreground block mb-1">
                         {template === 'invoice' ? 'Invoice #' : 
                          template === 'quotation' ? 'Quote #' : 
+                         template === 'receipt' ? 'Receipt #' :
                          'Document ID'}
                       </label>
                       <input 
@@ -619,25 +1194,99 @@ export default function ProposalGenerator() {
                         value={'id' in data ? data.id : 
                                'agreementId' in data ? data.agreementId : 
                                'invoiceNumber' in data ? data.invoiceNumber : 
-                               'quoteNumber' in data ? data.quoteNumber : ''}
+                               'quoteNumber' in data ? data.quoteNumber :
+                               'receiptNumber' in data ? data.receiptNumber : ''}
                         onChange={(e) => {
                           if ('id' in data) setData({...data, id: e.target.value} as any);
                           else if ('agreementId' in data) setData({...data, agreementId: e.target.value} as any);
                           else if ('invoiceNumber' in data) setData({...data, invoiceNumber: e.target.value} as any);
                           else if ('quoteNumber' in data) setData({...data, quoteNumber: e.target.value} as any);
                         }}
-                        className="w-full text-sm border rounded px-2 py-1"
+                        disabled={isPaidInvoice || template === "receipt" || isLegacyDocument}
+                        className="w-full text-sm border rounded px-2 py-1 disabled:opacity-60 disabled:cursor-not-allowed"
                       />
                     </div>
                     <div>
                       <label className="text-xs font-medium text-muted-foreground block mb-1">Date</label>
                       <input 
                         type="text" 
-                        value={data.date}
-                        onChange={(e) => setData({...data, date: e.target.value} as any)}
-                        className="w-full text-sm border rounded px-2 py-1"
+                        value={'date' in data ? data.date : 'paymentDate' in data ? data.paymentDate : ''}
+                        onChange={(e) => { if ('date' in data) setData({...data, date: e.target.value} as any); }}
+                        disabled={isPaidInvoice || template === "receipt" || isLegacyDocument}
+                        className="w-full text-sm border rounded px-2 py-1 disabled:opacity-60 disabled:cursor-not-allowed"
                       />
                     </div>
+
+                    {/* Mark as Paid option for invoices */}
+                    {template === 'invoice' && !isPaidInvoice && (
+                      <>
+                        <div className="pt-2 border-t">
+                          <label className="flex items-center gap-2 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={markAsPaidOnGenerate}
+                              onChange={(e) => setMarkAsPaidOnGenerate(e.target.checked)}
+                              className="w-4 h-4 rounded border-gray-300"
+                            />
+                            <span className="text-sm font-medium text-green-700 dark:text-green-400">
+                              Mark as Paid (Payment Acknowledgment)
+                            </span>
+                          </label>
+                          <p className="text-xs text-muted-foreground mt-1 ml-6">
+                            Generate invoice with "PAID" status for payments received via other channels
+                          </p>
+                        </div>
+
+                        {markAsPaidOnGenerate && (
+                          <div className="space-y-3 pl-6 border-l-2 border-green-500/30">
+                            <div>
+                              <label className="text-xs font-medium text-muted-foreground block mb-1">
+                                Payment Date
+                              </label>
+                              <input
+                                type="date"
+                                value={generatedPaymentDate}
+                                onChange={(e) => setGeneratedPaymentDate(e.target.value)}
+                                max={new Date().toISOString().split('T')[0]}
+                                className="w-full text-sm border rounded px-2 py-1"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-xs font-medium text-muted-foreground block mb-1">
+                                Payment Method
+                              </label>
+                              <select
+                                value={generatedPaymentMethod}
+                                onChange={(e) => setGeneratedPaymentMethod(e.target.value)}
+                                className="w-full text-sm border rounded px-2 py-1"
+                              >
+                                <option value="Bank Transfer">Bank Transfer</option>
+                                <option value="Cash">Cash</option>
+                                <option value="Credit Card">Credit Card</option>
+                                <option value="Debit Card">Debit Card</option>
+                                <option value="PayPal">PayPal</option>
+                                <option value="Mobile Money">Mobile Money</option>
+                                <option value="Cryptocurrency">Cryptocurrency</option>
+                                <option value="Check">Check</option>
+                                <option value="Other">Other</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label className="text-xs font-medium text-muted-foreground block mb-1">
+                                Payment Reference / Receipt #
+                              </label>
+                              <input
+                                type="text"
+                                value={generatedPaymentReference}
+                                onChange={(e) => setGeneratedPaymentReference(e.target.value)}
+                                placeholder="e.g., TXN-2026-001234"
+                                className="w-full text-sm border rounded px-2 py-1"
+                              />
+                            </div>
+                          </div>
+                        )}
+                      </>
+                    )}
                  </div>
                </CardContent>
              </Card>
@@ -649,29 +1298,41 @@ export default function ProposalGenerator() {
               {/* A4 Paper Aspect Ratio Container */}
               <div 
                 ref={previewRef}
-                className="bg-white shadow-lg mx-auto min-h-[1123px] w-full max-w-[794px] relative"
+                inert={isLegacyDocument || isPaidInvoice || template === "receipt" || undefined}
+                className={`bg-white shadow-lg mx-auto min-h-[1123px] w-full max-w-[794px] relative ${isLegacyDocument ? "pointer-events-none" : ""}`}
                 style={{ aspectRatio: '210/297' }}
               >
                 {/* Logo Upload Section (shared across all templates) */}
-                <div className="absolute top-4 left-4 z-10">
-                  {logo ? (
-                    <div className="relative group">
-                      <img src={logo} alt="Logo" className="max-w-[120px] max-h-16 object-contain bg-white/80 p-2 rounded" />
-                      <button 
-                        onClick={() => setLogo(null)}
-                        className="absolute -top-2 -right-2 bg-destructive text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </button>
+                {!isPaidInvoice && template !== "receipt" && (
+                  <div className="absolute top-4 left-4 z-10">
+                    {logo ? (
+                      <div className="relative group">
+                        <img src={logo} alt="Logo" className="max-w-[120px] max-h-16 object-contain bg-white/80 p-2 rounded" />
+                        <button 
+                          onClick={() => setLogo(null)}
+                          className="absolute -top-2 -right-2 bg-destructive text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ) : (
+                      <label className="w-24 h-12 bg-gray-100 hover:bg-gray-200 rounded flex flex-col items-center justify-center text-xs text-gray-600 border border-dashed border-gray-400 cursor-pointer transition-colors">
+                        <Upload className="h-3 w-3 mb-1" />
+                        Logo
+                        <input type="file" className="hidden" accept="image/*" onChange={handleLogoUpload} />
+                      </label>
+                    )}
+                  </div>
+                )}
+
+                {/* PAID Watermark for paid invoices */}
+                {isPaidInvoice && template === "invoice" && (
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
+                    <div className="text-green-500 text-[120px] font-bold opacity-10 rotate-[-45deg] select-none">
+                      PAID
                     </div>
-                  ) : (
-                    <label className="w-24 h-12 bg-gray-100 hover:bg-gray-200 rounded flex flex-col items-center justify-center text-xs text-gray-600 border border-dashed border-gray-400 cursor-pointer transition-colors">
-                      <Upload className="h-3 w-3 mb-1" />
-                      Logo
-                      <input type="file" className="hidden" accept="image/*" onChange={handleLogoUpload} />
-                    </label>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 {/* Conditional Template Rendering */}
                 {template === "service-agreement" && (
@@ -693,8 +1354,14 @@ export default function ProposalGenerator() {
                 {template === "invoice" && (
                   <Invoice 
                     data={data as any} 
-                    onDataChange={setData as any}
+                    onDataChange={isPaidInvoice ? () => {} : setData as any}
                     logo={logo}
+                    isPaid={isPaidInvoice || markAsPaidOnGenerate}
+                    paymentData={isPaidInvoice ? paymentData : (markAsPaidOnGenerate ? {
+                      paymentMethod: generatedPaymentMethod,
+                      paymentReference: generatedPaymentReference,
+                      paidAt: generatedPaymentDate
+                    } : undefined)}
                   />
                 )}
                 
@@ -705,6 +1372,7 @@ export default function ProposalGenerator() {
                     logo={logo}
                   />
                 )}
+                {template === "receipt" && <Receipt data={data as any} logo={logo} />}
 
                 {/* Business Proposal Template (inline - original) */}
                 {template === "proposal" && (
@@ -814,16 +1482,26 @@ export default function ProposalGenerator() {
             </div>
           </div>
         </div>
-      </main>
-
-      <Footer />
+      </div>
 
       {/* Upgrade Prompt Modal */}
       <UpgradePrompt
         open={showUpgradePrompt}
         onOpenChange={setShowUpgradePrompt}
-        feature={upgradeReason}
+        feature={upgradeReason === "export limit" ? undefined : upgradeReason}
+        isExportLimit={upgradeReason === "export limit"}
+        remainingExports={getRemainingFreeExports(user, template, getTemplateUsage(template))}
+        onContinueWithWatermark={() => exportPDF(true)}
       />
-    </div>
+
+      {/* Send Document Email Dialog */}
+      <SendDocumentEmailDialog
+        open={showEmailDialog}
+        onOpenChange={setShowEmailDialog}
+        documentTitle={lastExportedTitle}
+        documentType={TEMPLATES.find(t => t.id === template)?.name || template}
+        onSend={handleSendEmail}
+      />
+    </DashboardLayout>
   );
 }

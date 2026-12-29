@@ -1,168 +1,31 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, Plus, Clock, FilePlus, Scissors, Stamp, LayoutDashboard, Trash2 } from "lucide-react";
-import { Link } from "wouter";
-import { useDraftStorage } from "@/hooks/useDraftStorage";
-import { useToast } from "@/hooks/use-toast";
-import { formatDistanceToNow } from "date-fns";
+import { useState } from 'react';
+import { Link } from 'wouter';
+import { AlertTriangle, ArrowRight, Check, Plus, X } from 'lucide-react';
+import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { WorkspacePageHeader } from '@/components/workspace';
+import { WorkspaceError, WorkspaceLoading } from '@/components/workspaceStates';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
+import { useWorkspaceSummary } from '@/hooks/useWorkspaceSummary';
+import { useAuth } from '@/hooks/useAuth';
+import { activityLabel, outstandingAmounts } from '@/lib/workspaceExperience';
 
-export default function Dashboard() {
-  const { drafts, loading, remove } = useDraftStorage();
-  const { toast } = useToast();
-
-  const handleDeleteDraft = (id: string, title: string) => {
-    if (confirm(`Delete "${title}"?`)) {
-      const success = remove(id);
-      if (success) {
-        toast({
-          title: "Draft deleted",
-          description: "The draft has been removed.",
-        });
-      }
-    }
-  };
-
-  const getTypeLabel = (type: string) => {
-    const labels: Record<string, string> = {
-      "proposal": "Proposal",
-      "service-agreement": "Service Agreement",
-      "nda": "NDA",
-      "invoice": "Invoice",
-      "quotation": "Quotation",
-    };
-    return labels[type] || type;
-  };
-
-  return (
-    <div className="min-h-screen flex flex-col bg-background font-sans">
-      <Navbar />
-      
-      <main className="flex-1 container mx-auto px-4 py-8">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-          <div>
-            <h1 className="text-3xl font-serif font-bold text-primary flex items-center gap-3">
-              <LayoutDashboard className="h-8 w-8 text-primary/40" /> Dashboard
-            </h1>
-            <p className="text-muted-foreground mt-1 text-sm md:text-base">Welcome back. Your documents are stored safely on this device.</p>
-          </div>
-          <Link href="/generator">
-            <Button className="gap-2">
-              <Plus className="h-4 w-4" /> Create New
-            </Button>
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <QuickActionCard 
-            icon={<FilePlus className="h-6 w-6" />}
-            title="Proposal"
-            desc="Generate a new proposal"
-            link="/generator"
-          />
-          <QuickActionCard 
-            icon={<Scissors className="h-6 w-6" />}
-            title="Split PDF"
-            desc="Extract pages from PDF"
-            link="/pdf-tools"
-          />
-          <QuickActionCard 
-            icon={<Stamp className="h-6 w-6" />}
-            title="Watermark"
-            desc="Secure your documents"
-            link="/pdf-tools"
-          />
-        </div>
-
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-serif font-bold text-primary flex items-center gap-2">
-              <Clock className="h-5 w-5 text-muted-foreground" /> Recent Drafts
-            </h2>
-            <Button variant="ghost" size="sm" className="text-muted-foreground">View All</Button>
-          </div>
-
-          {loading ? (
-            <Card className="py-12">
-              <CardContent className="flex flex-col items-center text-center">
-                <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full mb-4"></div>
-                <p className="text-muted-foreground">Loading drafts...</p>
-              </CardContent>
-            </Card>
-          ) : drafts.length > 0 ? (
-            <div className="grid gap-4">
-              {drafts.slice(0, 5).map((draft) => (
-                <Card key={draft.id} className="hover:border-primary/30 transition-colors group">
-                  <CardContent className="p-4 flex items-center justify-between">
-                    <Link href={`/generator?draft=${draft.id}`}>
-                      <div className="flex items-center gap-3 flex-1 cursor-pointer">
-                        <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                          <FileText className="h-5 w-5" />
-                        </div>
-                        <div>
-                          <h4 className="font-medium text-primary">{draft.title}</h4>
-                          <div className="flex gap-3 text-xs text-muted-foreground mt-1">
-                            <span>{getTypeLabel(draft.type)}</span>
-                            <span>•</span>
-                            <span>{formatDistanceToNow(new Date(draft.updatedAt), { addSuffix: true })}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </Link>
-                    <div className="flex gap-2">
-                      <Link href={`/generator?draft=${draft.id}`}>
-                        <Button variant="ghost" size="sm">Edit</Button>
-                      </Link>
-                      <Button 
-                        variant="ghost" 
-                        size="icon" 
-                        className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleDeleteDraft(draft.id, draft.title);
-                        }}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          ) : (
-            <Card className="border-dashed py-12">
-              <CardContent className="flex flex-col items-center text-center">
-                <FileText className="h-12 w-12 text-muted-foreground/20 mb-4" />
-                <p className="text-muted-foreground">No drafts found. Start by creating a new document.</p>
-                <Link href="/generator">
-                  <Button className="mt-4">Create Your First Draft</Button>
-                </Link>
-              </CardContent>
-            </Card>
-          )}
-        </div>
-      </main>
-
-      <Footer />
-    </div>
-  );
-}
-
-function QuickActionCard({ icon, title, desc, link }: { icon: React.ReactNode, title: string, desc: string, link: string }) {
-  return (
-    <Link href={link}>
-      <Card className="hover:shadow-md transition-all cursor-pointer border-border/50 group">
-        <CardHeader className="flex flex-row items-center gap-4 pb-2">
-          <div className="p-2 rounded-lg bg-primary/5 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-            {icon}
-          </div>
-          <div>
-            <CardTitle className="text-base font-serif">{title}</CardTitle>
-            <p className="text-xs text-muted-foreground">{desc}</p>
-          </div>
-        </CardHeader>
-      </Card>
-    </Link>
-  );
+export default function Dashboard(){
+ const {data,isPending,isError,refetch}=useWorkspaceSummary(),{user}=useAuth();
+ const key=`clientdocs:onboarding-dismissed:${user?.id || ''}`;
+ const [dismissed,setDismissed]=useState(()=>{try{return localStorage.getItem(key)==='true';}catch{return false;}});
+ const tasks=data?[
+  {label:'Add business details',description:'Set your business identity and currency.',done:data.businessConfigured,href:'/settings/business'},
+  {label:'Add a client',description:'Organize your client information.',done:data.clientCount>0,href:'/clients/new'},
+  {label:'Create your first request or bill',description:'Save a document request, quotation or invoice.',done:data.requestCount>0||data.billingCount>0,href:'/requests'},
+ ]:[];
+ const complete=tasks.filter(t=>t.done).length;
+ return <DashboardLayout><div className="space-y-6"><WorkspacePageHeader title="Overview" description="Manage your client work and stay on top of payments." actions={<DropdownMenu><DropdownMenuTrigger asChild><Button><Plus aria-hidden="true"/>Create new</Button></DropdownMenuTrigger><DropdownMenuContent align="end">{[['Add client','/clients/new'],['Request documents','/requests'],['New quotation','/billing/quotations/new'],['New invoice','/billing/invoices/new'],[data?.plan.tier==='pro'?'Request signature':'Explore signature requests · Pro','/signatures/new']].map(([label,href])=><DropdownMenuItem key={href} asChild><Link href={href}>{label}</Link></DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>}/>
+ {isPending?<WorkspaceLoading label="Loading your workspace"/>:isError||!data?<WorkspaceError description="We couldn't load your overview. Your records have not changed." retry={()=>void refetch()}/>:<>
+ <section aria-label="Workspace metrics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[['Outstanding requests',data.metrics.outstandingRequests,'Awaiting submission'],['Overdue requests',data.metrics.overdueRequests,data.metrics.overdueRequests?'Action needed':'No overdue requests'],['Unpaid invoices',data.metrics.unpaidInvoices,'Awaiting payment']].map(([label,value,detail])=><Card key={label}><CardHeader className="pb-2"><CardTitle className="text-sm font-medium text-muted-foreground">{label}</CardTitle></CardHeader><CardContent><p className="text-3xl font-bold">{value}</p><p className="mt-3 text-xs text-muted-foreground">{detail}</p></CardContent></Card>)}<Card><CardHeader className="pb-2"><CardTitle className="text-sm font-medium text-muted-foreground">Outstanding amount</CardTitle></CardHeader><CardContent>{outstandingAmounts(data.metrics.outstandingByCurrency,data.defaultCurrency).map(a=><p key={a.currency} className="break-words text-2xl font-bold">{a.label}<span className="ml-2 text-xs font-normal text-muted-foreground">{a.currency}</span></p>)}<p className="mt-3 text-xs text-muted-foreground">{Object.keys(data.metrics.outstandingByCurrency).length>1?'Separate balances by currency':'Unpaid invoice balance'}</p></CardContent></Card></section>
+ {!dismissed&&complete<tasks.length&&<Card><CardContent className="p-5 sm:p-6"><div className="flex items-start justify-between gap-3"><div><h2 className="text-xl font-semibold">Get started with ClientDocs</h2><p className="mt-1 text-sm text-muted-foreground">{complete} of {tasks.length} complete. Build your first client workflow.</p></div><Button variant="ghost" size="icon" aria-label="Dismiss getting started" onClick={()=>{setDismissed(true);try{localStorage.setItem(key,'true');}catch{/* Dismiss for this session. */}}}><X/></Button></div><div className="mt-5 grid gap-3 lg:grid-cols-3">{tasks.map((task,i)=><Link key={task.href} href={task.href} className="rounded-md border bg-background p-4 hover:border-primary focus-visible:outline-2"><p className="mb-3 text-xs text-muted-foreground">{task.done?'Complete':`0${i+1}`}</p><h3 className="font-semibold">{task.label}</h3><p className="mt-2 text-sm text-muted-foreground">{task.description}</p></Link>)}</div></CardContent></Card>}
+ <div className="grid gap-6 lg:grid-cols-2"><Card><CardHeader><CardTitle className="flex items-center gap-2">{data.attention.length>0&&<AlertTriangle className="h-5 w-5 text-amber-700 dark:text-amber-400" aria-hidden="true"/>}Needs attention</CardTitle></CardHeader><CardContent>{data.attention.length?<div className="divide-y">{data.attention.map(item=><Link key={`${item.type}-${item.id}`} href={item.href} className="flex min-h-11 items-center justify-between gap-3 py-3"><div><p className="font-medium">{item.title}</p><p className="text-sm text-muted-foreground">{item.detail}</p></div><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true"/></Link>)}</div>:<div className="py-5 text-center"><Check className="mx-auto mb-3 h-8 w-8 text-green-700 dark:text-green-400" aria-hidden="true"/><p className="font-medium">You're all caught up</p><p className="mt-2 text-sm text-muted-foreground">No outstanding tasks need attention.</p></div>}</CardContent></Card><Card><CardHeader><CardTitle>Recent activity</CardTitle></CardHeader><CardContent>{data.recentActivity.length?<ul className="divide-y">{data.recentActivity.map(item=><li key={item.id} className="py-3"><p className="font-medium">{activityLabel(item.eventName)}</p><time className="text-xs text-muted-foreground" dateTime={item.occurredAt}>{new Date(item.occurredAt).toLocaleString()}</time></li>)}</ul>:<div className="py-5"><p className="font-medium">Your workspace is ready</p><p className="mt-2 text-sm text-muted-foreground">Add a client or create a request to see activity here.</p></div>}</CardContent></Card></div>
+ <p className="text-sm text-muted-foreground">Need help getting started? <a className="underline" href="mailto:support@clientdocs.app">Contact ClientDocs Support</a>.</p></>}
+ </div></DashboardLayout>;
 }

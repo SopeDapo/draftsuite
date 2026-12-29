@@ -1,0 +1,18 @@
+export function escapeEmailHtml(value:unknown){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]!));}
+/** Headers must never contain control characters. Text is escaped only at the HTML boundary. */
+export function emailHeader(value:string){if(/[\x00-\x1f\x7f]/.test(value))throw Error('Invalid email header');return value.slice(0,240);}
+export function applicationEmailUrl(value:string){
+ const origin=new URL(process.env.FRONTEND_URL||'https://clientdocs.app');
+ const local=process.env.NODE_ENV!=='production'&&['localhost','127.0.0.1','[::1]'].includes(origin.hostname);
+ if(!local&&(origin.protocol!=='https:'||origin.hostname!=='clientdocs.app'))throw Error('Invalid application email origin');
+ const url=new URL(value,origin);
+ if(url.origin!==origin.origin||url.username||url.password||/[\x00-\x20\x7f]/.test(value))throw Error('Invalid application email link');
+ return url.toString();
+}
+export type EmailContent={subject:string;preheader:string;heading:string;paragraphs:string[];action?:{label:string;url:string}};
+export function renderTransactionalEmail(content:EmailContent){
+ const {heading,paragraphs}=content,action=content.action&&{...content.action,url:applicationEmailUrl(content.action.url)};
+ const text=[heading,...paragraphs,action?`${action.label}: ${action.url}`:'','ClientDocs · Business workspace','Support: support@clientdocs.app'].filter(Boolean).join('\n\n');
+ const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${escapeEmailHtml(heading)}</title><style>@media(prefers-color-scheme:dark){.email-bg{background:#101827!important}.email-card{background:#1c283b!important;color:#eef2f7!important}.email-muted{color:#cbd5e1!important}.email-action{background:#dbeafe!important;color:#15243b!important}}</style></head><body class="email-bg" style="margin:0;background:#f5f7fa;color:#15243b;font-family:Arial,Helvetica,sans-serif"><div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${escapeEmailHtml(content.preheader)}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="email-card" style="max-width:600px;background:#ffffff;border:1px solid #dce3eb;border-radius:8px;color:#15243b"><tr><td style="padding:28px"><p style="font-size:20px;font-weight:bold;margin:0 0 28px">ClientDocs</p><h1 style="font-size:24px;line-height:1.3;margin:0 0 20px">${escapeEmailHtml(heading)}</h1>${paragraphs.map(p=>`<p style="font-size:16px;line-height:1.6;margin:0 0 18px;white-space:pre-line;overflow-wrap:anywhere">${escapeEmailHtml(p)}</p>`).join('')}${action?`<p style="margin:28px 0"><a class="email-action" href="${escapeEmailHtml(action.url)}" style="display:inline-block;background:#15243b;color:#ffffff;padding:14px 20px;border-radius:6px;font-weight:bold;text-decoration:none">${escapeEmailHtml(action.label)}</a></p><p class="email-muted" style="font-size:13px;line-height:1.6;color:#52647a;overflow-wrap:anywhere">If the button does not work, open:<br><a href="${escapeEmailHtml(action.url)}" style="color:inherit">${escapeEmailHtml(action.url)}</a></p>`:''}<hr style="border:0;border-top:1px solid #dce3eb;margin:24px 0"><p class="email-muted" style="font-size:12px;line-height:1.6;color:#52647a">ClientDocs · Business workspace<br>Support: <a href="mailto:support@clientdocs.app" style="color:inherit">support@clientdocs.app</a></p></td></tr></table></td></tr></table></body></html>`;
+ return {subject:emailHeader(content.subject),text,html};
+}

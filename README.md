@@ -1,8 +1,6 @@
-# 📄 DraftSuite
+# 📄 ClientDocs
 
-> **Privacy-First Document Generation & PDF Toolkit**
-
-A modern, privacy-focused SaaS application for creating professional business documents and managing PDFs. Built with React, TypeScript, Node.js, and PostgreSQL.
+A modern, privacy-first client document platform for freelancers and small businesses. Built with React, TypeScript, Node.js, and PostgreSQL.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)](https://www.typescriptlang.org/)
@@ -11,6 +9,8 @@ A modern, privacy-focused SaaS application for creating professional business do
 ---
 
 ## ✨ Features
+
+ClientDocs is a comprehensive client document toolkit that helps freelancers and small businesses create professional documents (invoices, proposals, contracts) and track them through completion. All document processing happens client-side in your browser for maximum privacy.
 
 ### 📝 Document Templates
 - **Business Proposal** - Professional project proposals
@@ -41,6 +41,11 @@ A modern, privacy-focused SaaS application for creating professional business do
 - Auto-save drafts
 - Professional templates
 
+### 📈 Client Document Tracking
+- Track sent documents
+- Set reminders
+- Organize by client
+
 ---
 
 ## 🚀 Quick Start
@@ -54,8 +59,8 @@ A modern, privacy-focused SaaS application for creating professional business do
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/SopeDapo/draftsuite.git
-   cd draftsuite
+   git clone https://github.com/SopeDapo/clientdocs.git
+   cd clientdocs
    ```
 
 2. **Install dependencies**
@@ -70,7 +75,7 @@ A modern, privacy-focused SaaS application for creating professional business do
    
    Edit `.env` and add your credentials:
    ```env
-   DATABASE_URL=postgresql://user:password@localhost:5432/draftsuite
+   DATABASE_URL=postgresql://user:password@localhost:5432/clientdocs
    GOOGLE_CLIENT_ID=your_google_client_id
    GOOGLE_CLIENT_SECRET=your_google_client_secret
    GOOGLE_CALLBACK_URL=http://localhost:5000/api/auth/google/callback
@@ -132,7 +137,7 @@ A modern, privacy-focused SaaS application for creating professional business do
 ## 📁 Project Structure
 
 ```
-draftsuite/
+clientdocs/
 ├── client/                 # Frontend React application
 │   ├── src/
 │   │   ├── components/    # Reusable UI components
@@ -295,7 +300,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Sope Dapo**
 - GitHub: [@SopeDapo](https://github.com/SopeDapo)
-- Project: [DraftSuite](https://github.com/SopeDapo/draftsuite)
+- Project: [ClientDocs](https://github.com/SopeDapo/clientdocs)
 
 ---
 
@@ -321,7 +326,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 💬 Support
 
-For support, email support@draftsuite.com or open an issue on GitHub.
+For support, email support@clientdocs.app or open an issue on GitHub.
 
 ---
 

@@ -1,0 +1,8 @@
+﻿import net from 'node:net';
+import {QuarantineError} from './uploadQuarantine';
+/** ClamAV INSTREAM over an existing local Unix socket or loopback SSH forward only. */
+export async function scanWithClamd(bytes:Buffer):Promise<'clean'|'infected'>{
+ if(bytes.length>8*1024*1024)throw new QuarantineError('Scan input too large',413);
+ const socketPath=process.env.CLAMD_SOCKET_PATH,port=Number(process.env.CLAMD_PORT);if(!socketPath&&(!Number.isInteger(port)||port<1024||port>65535))throw new QuarantineError('Existing local scanner endpoint required');
+ return new Promise((resolve,reject)=>{const socket=socketPath?net.connect(socketPath):net.connect({host:'127.0.0.1',port});let data='';const done=(error?:Error,value?:'clean'|'infected')=>{socket.destroy();error?reject(error):resolve(value!);};socket.setTimeout(25000,()=>done(new QuarantineError('Scanner timed out')));socket.on('error',()=>done(new QuarantineError('Existing scanner unavailable')));socket.on('connect',()=>{socket.write('zINSTREAM\0');for(let at=0;at<bytes.length;at+=65536){const chunk=bytes.subarray(at,at+65536),size=Buffer.alloc(4);size.writeUInt32BE(chunk.length);socket.write(size);socket.write(chunk);}socket.write(Buffer.alloc(4));});socket.on('data',chunk=>{data+=chunk.toString();if(data.length>8192)return done(new QuarantineError('Invalid scanner response'));if(data.includes('\0')||data.includes('\n')){const line=data.replace(/\0/g,'').trim();if(line==='stream: OK')done(undefined,'clean');else if(/^stream: .+ FOUND$/.test(line))done(undefined,'infected');else done(new QuarantineError('Scanner did not complete safely'));}});socket.on('end',()=>{if(!data.includes('\0')&&!data.includes('\n'))done(new QuarantineError('Incomplete scanner response'));});});
+}

@@ -16,6 +16,9 @@ interface UpgradePromptProps {
   title?: string;
   description?: string;
   feature?: string;
+  isExportLimit?: boolean;
+  remainingExports?: number;
+  onContinueWithWatermark?: () => void;
 }
 
 export function UpgradePrompt({
@@ -24,14 +27,40 @@ export function UpgradePrompt({
   title = "Upgrade to Pro",
   description = "Unlock all features and remove limitations",
   feature,
+  isExportLimit = false,
+  remainingExports = 0,
+  onContinueWithWatermark,
 }: UpgradePromptProps) {
-  const proFeatures = [
-    "All 5 document templates",
-    "Unlimited PDF exports",
-    "No watermarks",
-    "PDF split & watermark tools",
+  // If this is an export limit prompt, use aggressive conversion copy
+  const isBlocked = isExportLimit && remainingExports === 0;
+  
+  const exportLimitTitle = isBlocked 
+    ? "You've Used All 3 Free Exports"
+    : `${remainingExports} Free Export${remainingExports === 1 ? '' : 's'} Remaining`;
+    
+  const exportLimitDescription = isBlocked
+    ? "Upgrade to Pro to send this document without a watermark. Your clients deserve professional documents."
+    : `You have ${remainingExports} free export${remainingExports === 1 ? '' : 's'} left. Upgrade now to remove watermarks and send unlimited professional documents.`;
+  
+  const proFeatures = isExportLimit ? [
+    "Unlimited exports - no watermarks, ever",
+    "Email professional documents to clients",
+    "Track when clients view your documents",
+    "Client management & organization",
+    "All PDF tools included",
     "Priority support",
-    "Custom branding",
+  ] : [
+    "All 5 professional templates",
+    "Unlimited PDF exports",
+    "Unlimited document tracking",
+    "Unlimited follow-up reminders",
+    "Email documents to clients",
+    "Email follow-up reminders",
+    "Client grouping & organization",
+    "Progress insights & metrics",
+    "All PDF tools (Split, Watermark, Sign)",
+    "No watermarks on exports",
+    "Priority support",
   ];
 
   return (
@@ -41,9 +70,13 @@ export function UpgradePrompt({
           <div className="mx-auto w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
             <Crown className="h-6 w-6 text-primary" />
           </div>
-          <DialogTitle className="text-center text-xl">{title}</DialogTitle>
-          <DialogDescription className="text-center">
-            {feature ? (
+          <DialogTitle className="text-center text-xl">
+            {isExportLimit ? exportLimitTitle : title}
+          </DialogTitle>
+          <DialogDescription className="text-center text-base">
+            {isExportLimit ? (
+              exportLimitDescription
+            ) : feature ? (
               <span className="font-medium text-foreground">
                 "{feature}" requires a Pro subscription
               </span>
@@ -65,19 +98,32 @@ export function UpgradePrompt({
         </div>
 
         <DialogFooter className="flex-col sm:flex-col gap-2">
-          <Link href="/pricing">
+          <Link href="/checkout">
             <Button className="w-full" size="lg">
               <Crown className="mr-2 h-4 w-4" />
-              Upgrade to Pro
+              {isExportLimit ? "Upgrade Now - $10/month" : "Upgrade to Pro"}
             </Button>
           </Link>
-          <Button
-            variant="ghost"
-            onClick={() => onOpenChange(false)}
-            className="w-full"
-          >
-            Maybe Later
-          </Button>
+          {isBlocked && onContinueWithWatermark ? (
+            <Button
+              variant="outline"
+              onClick={() => {
+                onContinueWithWatermark();
+                onOpenChange(false);
+              }}
+              className="w-full"
+            >
+              Continue with Watermark
+            </Button>
+          ) : (
+            <Button
+              variant="ghost"
+              onClick={() => onOpenChange(false)}
+              className="w-full"
+            >
+              Maybe Later
+            </Button>
+          )}
         </DialogFooter>
       </DialogContent>
     </Dialog>

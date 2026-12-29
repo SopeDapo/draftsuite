@@ -1,13 +1,13 @@
 # Google OAuth Setup Guide
 
-This guide will walk you through setting up Google OAuth authentication for DraftSuite.
+This guide will walk you through setting up Google OAuth authentication for ClientDocs.
 
 ---
 
 ## 📋 Prerequisites
 
 - Google Account
-- DraftSuite project running locally
+- ClientDocs project running locally
 - Database configured and running
 
 ---
@@ -20,7 +20,7 @@ This guide will walk you through setting up Google OAuth authentication for Draf
 2. **Create a New Project**
    - Click "Select a project" dropdown at the top
    - Click "New Project"
-   - Enter project name: `DraftSuite` (or your preferred name)
+   - Enter project name: `ClientDocs` (or your preferred name)
    - Click "Create"
 
 3. **Select Your Project**
@@ -51,7 +51,7 @@ This guide will walk you through setting up Google OAuth authentication for Draf
    - Click "Create"
 
 3. **Fill in App Information**
-   - **App name**: DraftSuite
+   - **App name**: ClientDocs
    - **User support email**: Your email
    - **Developer contact**: Your email
    - Click "Save and Continue"
@@ -67,7 +67,7 @@ This guide will walk you through setting up Google OAuth authentication for Draf
    - Go back to "Credentials" tab
    - Click "Create Credentials" > "OAuth client ID"
    - **Application type**: Web application
-   - **Name**: DraftSuite Web Client
+   - **Name**: ClientDocs Web Client
 
 7. **Configure Authorized Redirect URIs**
    - Add the following URIs:
@@ -160,7 +160,7 @@ This guide will walk you through setting up Google OAuth authentication for Draf
 
 ### Error: "This app isn't verified"
 - **Cause**: App is in testing mode
-- **Fix**: This is normal for development. Click "Advanced" > "Go to DraftSuite (unsafe)"
+- **Fix**: This is normal for development. Click "Advanced" > "Go to ClientDocs (unsafe)"
 
 ### Users can't log in
 - **Cause**: Not added as test user

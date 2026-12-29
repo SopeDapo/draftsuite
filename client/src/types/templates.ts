@@ -1,6 +1,6 @@
 // Unified template data types
 
-export type TemplateType = "proposal" | "service-agreement" | "nda" | "invoice" | "quotation";
+export type TemplateType = "proposal" | "service-agreement" | "nda" | "invoice" | "quotation" | "receipt";
 
 // Business Proposal
 export interface ProposalData {
@@ -60,6 +60,10 @@ export interface InvoiceData {
   items: InvoiceItem[];
   notes: string;
   taxRate: number;
+  discountRate: number;
+  paymentTerms: string;
+  paymentInstructions: string;
+  currency: string;
 }
 
 // Quotation
@@ -83,6 +87,16 @@ export interface QuotationData {
   items: QuotationItem[];
   notes: string;
   terms: string;
+  taxRate: number;
+  discountRate: number;
+  paymentInstructions: string;
+  currency: string;
+}
+
+export interface ReceiptData {
+  receiptNumber: string; relatedInvoiceNumber: string; businessName: string; businessAddress: string;
+  businessEmail: string; clientName: string; clientAddress: string; paymentDate: string;
+  amountPaid: number; currency: string; paymentMethod: string; paymentReference: string; notes: string;
 }
 
 // Union type for all template data
@@ -91,7 +105,7 @@ export type TemplateData =
   | ServiceAgreementData 
   | NDAData 
   | InvoiceData 
-  | QuotationData;
+  | QuotationData | ReceiptData;
 
 // Template metadata
 export interface TemplateInfo {
@@ -100,33 +114,16 @@ export interface TemplateInfo {
   description: string;
 }
 
+export const LEGACY_TEMPLATE_TYPES: readonly TemplateType[] = ["proposal", "service-agreement", "nda"];
+export const isLegacyTemplateType = (type: TemplateType) => LEGACY_TEMPLATE_TYPES.includes(type);
+
+// Active creation choices. Legacy types remain in TemplateType/default data for historical read/export only.
 export const TEMPLATES: TemplateInfo[] = [
-  {
-    id: "proposal",
-    name: "Business Proposal",
-    description: "Professional project proposal"
-  },
-  {
-    id: "service-agreement",
-    name: "Service Agreement",
-    description: "Service level agreement"
-  },
-  {
-    id: "nda",
-    name: "NDA",
-    description: "Non-disclosure agreement"
-  },
-  {
-    id: "invoice",
-    name: "Invoice",
-    description: "Itemized billing document"
-  },
-  {
-    id: "quotation",
-    name: "Quotation",
-    description: "Price quote for services"
-  }
+  { id: "invoice", name: "Invoice", description: "Itemized billing document" },
+  { id: "quotation", name: "Quotation", description: "Price quote for services" },
 ];
+
+import { generateDocumentId } from '@/lib/documentIdGenerator';
 
 // Default data for each template type
 export const getDefaultTemplateData = (type: TemplateType): TemplateData => {
@@ -136,17 +133,17 @@ export const getDefaultTemplateData = (type: TemplateType): TemplateData => {
     case "proposal":
       return {
         title: "Website Redesign & Development",
-        id: "PROP-2024-001",
+        id: generateDocumentId('proposal'),
         date: today,
         preparedFor: "Acme Corp\n123 Business Rd\nNew York, NY 10001",
-        preparedBy: "DraftSuite Studio\ncontact@draftsuite.com\n(555) 123-4567",
+        preparedBy: "Your Company\ncontact@example.com\n(555) 123-4567",
         executiveSummary: "Thank you for the opportunity to submit this proposal.",
         services: ["UX Research & Strategy", "UI Design & Prototyping", "Frontend Development"]
       } as ProposalData;
       
     case "service-agreement":
       return {
-        agreementId: "SLA-2024-001",
+        agreementId: generateDocumentId('service-agreement'),
         date: today,
         clientName: "Client Company",
         clientAddress: "123 Client St\nCity, State 12345",
@@ -160,7 +157,7 @@ export const getDefaultTemplateData = (type: TemplateType): TemplateData => {
       
     case "nda":
       return {
-        agreementId: "NDA-2024-001",
+        agreementId: generateDocumentId('nda'),
         date: today,
         disclosingParty: "Your Company",
         disclosingAddress: "123 Your St\nCity, State 12345",
@@ -173,7 +170,7 @@ export const getDefaultTemplateData = (type: TemplateType): TemplateData => {
       
     case "invoice":
       return {
-        invoiceNumber: "INV-2024-001",
+        invoiceNumber: generateDocumentId('invoice'),
         date: today,
         dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toLocaleDateString(),
         billFrom: "Your Company",
@@ -186,12 +183,16 @@ export const getDefaultTemplateData = (type: TemplateType): TemplateData => {
           { description: "Development Hours", quantity: 60, rate: 120, amount: 7200 }
         ],
         notes: "Payment due within 30 days",
-        taxRate: 10
+        taxRate: 10,
+        discountRate: 0,
+        paymentTerms: "Payment due within 30 days",
+        paymentInstructions: "Please include the invoice number with your payment.",
+        currency: "USD"
       } as InvoiceData;
       
     case "quotation":
       return {
-        quoteNumber: "QUO-2024-001",
+        quoteNumber: generateDocumentId('quotation'),
         date: today,
         validUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toLocaleDateString(),
         companyName: "Your Company",
@@ -205,7 +206,13 @@ export const getDefaultTemplateData = (type: TemplateType): TemplateData => {
           { description: "Development", quantity: 1, unitPrice: 8000, total: 8000 }
         ],
         notes: "Includes 3 rounds of revisions",
-        terms: "50% deposit required to begin work"
+        terms: "50% deposit required to begin work",
+        taxRate: 0,
+        discountRate: 0,
+        paymentInstructions: "Payment instructions",
+        currency: "USD"
       } as QuotationData;
+    case "receipt":
+      return { receiptNumber: "Pending", relatedInvoiceNumber: "", businessName: "Your Company", businessAddress: "", businessEmail: "", clientName: "Client", clientAddress: "", paymentDate: new Date().toISOString().slice(0, 10), amountPaid: 0, currency: "USD", paymentMethod: "", paymentReference: "", notes: "Payment received in full" } as ReceiptData;
   }
 };

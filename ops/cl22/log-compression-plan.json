@@ -1,0 +1,3835 @@
+{
+  "preparedOnly": true,
+  "cutoff": "older than 30 days at 2026-11-28 audit",
+  "directory": "/www/server/pgsql/logs",
+  "files": [
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-01.log",
+      "bytes": 2695,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1746080905.1848302
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-02.log",
+      "bytes": 1419656,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1746207519.938804
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-03.log",
+      "bytes": 139807,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1746309506.9546432
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-04.log",
+      "bytes": 346185,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1746391584.6493957
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-05.log",
+      "bytes": 1098550,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1746475672.4689338
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-06.log",
+      "bytes": 187881,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1746553478.6888847
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-07.log",
+      "bytes": 738596,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1746650947.2016933
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-08.log",
+      "bytes": 617023,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1746738695.3213089
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-09.log",
+      "bytes": 838929,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1746827992.5002275
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-10.log",
+      "bytes": 963090,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1746910329.803979
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-11.log",
+      "bytes": 2691,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1746985581.9435117
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-12.log",
+      "bytes": 478518,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1747083248.8200123
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-13.log",
+      "bytes": 6221853,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1747173218.2491934
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-14.log",
+      "bytes": 383030,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1747258993.5174901
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-15.log",
+      "bytes": 81843,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1747345841.0510857
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-16.log",
+      "bytes": 322406,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1747431736.3291025
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-17.log",
+      "bytes": 140356,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1747518682.8581653
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-18.log",
+      "bytes": 1513468,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1747605417.3542328
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-19.log",
+      "bytes": 334960,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1747691142.7232733
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-20.log",
+      "bytes": 5975173,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1747777762.8794405
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-21.log",
+      "bytes": 6213437,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1747864688.894496
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-22.log",
+      "bytes": 5753002,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1747951159.2438486
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-23.log",
+      "bytes": 6020562,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1748037397.836631
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-24.log",
+      "bytes": 1756061,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1748123800.7747328
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-25.log",
+      "bytes": 504197,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1748210263.4543984
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-26.log",
+      "bytes": 1171879,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1748294871.172805
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-27.log",
+      "bytes": 1643,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1748374205.6624124
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-28.log",
+      "bytes": 7563314,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1748468754.8871
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-29.log",
+      "bytes": 984521,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1748550477.534084
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-30.log",
+      "bytes": 653476,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1748639978.7967105
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-05-31.log",
+      "bytes": 4321003,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1748728772.4744458
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-01.log",
+      "bytes": 1298776,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1748814792.2832773
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-02.log",
+      "bytes": 2745716,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1748900955.1384635
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-03.log",
+      "bytes": 993174,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1748987374.7448423
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-04.log",
+      "bytes": 628257,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1749073698.096207
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-05.log",
+      "bytes": 633927,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1749160122.0127249
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-06.log",
+      "bytes": 1039144,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1749246302.551326
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-07.log",
+      "bytes": 347625,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1749333290.8057833
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-08.log",
+      "bytes": 187606,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1749419286.317942
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-09.log",
+      "bytes": 3956,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1749502350.4219005
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-10.log",
+      "bytes": 4077,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1749591680.4017255
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-11.log",
+      "bytes": 22813033,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1749677575.155772
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-12.log",
+      "bytes": 4442,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1749755617.2669976
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-13.log",
+      "bytes": 2144930,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1749848785.0120323
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-14.log",
+      "bytes": 1026926,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1749938384.7608266
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-15.log",
+      "bytes": 1308173,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1750024200.3344402
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-16.log",
+      "bytes": 1970763,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1750111144.2838428
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-17.log",
+      "bytes": 428585,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1750197596.9169693
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-18.log",
+      "bytes": 4230081,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1750283832.945935
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-19.log",
+      "bytes": 2206735,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1750370261.2816832
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-20.log",
+      "bytes": 453934,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1750456748.799006
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-21.log",
+      "bytes": 313708,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1750543037.7274454
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-22.log",
+      "bytes": 6712947,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1750629596.753535
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-23.log",
+      "bytes": 1898868,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1750716000.7475383
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-24.log",
+      "bytes": 10197692,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1750802061.4640892
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-25.log",
+      "bytes": 201983,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1750888784.6854446
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-26.log",
+      "bytes": 191791,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1750975044.4056058
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-27.log",
+      "bytes": 270163,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1751061585.1559472
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-28.log",
+      "bytes": 118723,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1751147725.2203362
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-29.log",
+      "bytes": 264324,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1751234396.8791256
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-06-30.log",
+      "bytes": 6776847,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1751320728.0709045
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-01.log",
+      "bytes": 122917,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1751407170.9373512
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-02.log",
+      "bytes": 190488,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1751493566.366732
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-03.log",
+      "bytes": 128480,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1751579996.1353335
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-04.log",
+      "bytes": 2513018,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1751666393.6396933
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-05.log",
+      "bytes": 2645081,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1751752792.5801823
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-06.log",
+      "bytes": 2322712,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1751839155.2083237
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-07.log",
+      "bytes": 157106,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1751925500.640177
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-08.log",
+      "bytes": 126632,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1752001663.6199281
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-09.log",
+      "bytes": 338907,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1752096623.1576922
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-10.log",
+      "bytes": 477220,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1752184072.3930633
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-11.log",
+      "bytes": 5314434,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1752271200.0832427
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-12.log",
+      "bytes": 1802207,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1752356874.943007
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-13.log",
+      "bytes": 89623,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1752443133.4887898
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-14.log",
+      "bytes": 255835,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1752529574.857475
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-15.log",
+      "bytes": 99371,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1752616016.0057616
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-16.log",
+      "bytes": 68270,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1752702490.9810147
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-17.log",
+      "bytes": 74329,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1752788738.9247727
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-18.log",
+      "bytes": 73266,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1752875688.1091828
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-19.log",
+      "bytes": 4233884,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1752961949.7260656
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-20.log",
+      "bytes": 449630,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1753048403.13764
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-21.log",
+      "bytes": 1815675,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1753134442.6893907
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-22.log",
+      "bytes": 6564301,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1753220844.0051577
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-23.log",
+      "bytes": 479904,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1753307966.0362635
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-24.log",
+      "bytes": 1298522,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1753394037.8489516
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-25.log",
+      "bytes": 497297,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1753480793.670145
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-26.log",
+      "bytes": 1474740,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1753566840.2988324
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-27.log",
+      "bytes": 223164,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1753653241.5941763
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-28.log",
+      "bytes": 1902067,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1753739642.8996978
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-29.log",
+      "bytes": 419280,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1753826056.7241669
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-30.log",
+      "bytes": 511442,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1753912782.277348
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-07-31.log",
+      "bytes": 214950,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1753998846.6707604
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-01.log",
+      "bytes": 180467,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1754085247.9253278
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-02.log",
+      "bytes": 132018,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1754171649.148063
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-03.log",
+      "bytes": 2622842,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1754258050.6036427
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-04.log",
+      "bytes": 88489,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1754344681.9789424
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-05.log",
+      "bytes": 15104431,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1754431011.6526484
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-06.log",
+      "bytes": 13366463,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1754517535.054894
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-07.log",
+      "bytes": 7212067,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1754603655.865437
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-08.log",
+      "bytes": 2387338,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1754690318.3630686
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-09.log",
+      "bytes": 2195863,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1754776458.3789139
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-10.log",
+      "bytes": 1786546,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1754862859.5698068
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-11.log",
+      "bytes": 2604080,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1754949260.8776386
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-12.log",
+      "bytes": 893767,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1755035662.1876829
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-13.log",
+      "bytes": 4191087,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1755122058.605108
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-14.log",
+      "bytes": 1283384,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1755208374.4286535
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-15.log",
+      "bytes": 11992846,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1755294502.1356986
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-16.log",
+      "bytes": 650714,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1755381221.8153272
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-17.log",
+      "bytes": 1171815,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1755467653.3417788
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-18.log",
+      "bytes": 184445,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1755554294.7443676
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-19.log",
+      "bytes": 1178754,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1755640628.107759
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-20.log",
+      "bytes": 529350,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1755727173.9281766
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-21.log",
+      "bytes": 1474016,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1755813575.2393312
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-22.log",
+      "bytes": 1684629,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1755899976.5425417
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-23.log",
+      "bytes": 1659536,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1755986377.7648213
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-24.log",
+      "bytes": 2066332,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1756072778.9533288
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-25.log",
+      "bytes": 3767575,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1756159161.546205
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-26.log",
+      "bytes": 906266,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1756245526.3564503
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-27.log",
+      "bytes": 1130280,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1756331720.4207659
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-28.log",
+      "bytes": 270074,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1756418139.3504589
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-29.log",
+      "bytes": 609679,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1756504572.6297908
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-30.log",
+      "bytes": 1167078,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1756590832.3871734
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-08-31.log",
+      "bytes": 305371,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1756677586.6634283
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-01.log",
+      "bytes": 909986,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1756763949.9350417
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-02.log",
+      "bytes": 320112,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1756850161.4443512
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-03.log",
+      "bytes": 176805,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1756936658.2973597
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-04.log",
+      "bytes": 2035177,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1757023154.799736
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-05.log",
+      "bytes": 2455851,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1757109585.7460113
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-06.log",
+      "bytes": 1477066,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1757195956.4667182
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-07.log",
+      "bytes": 3925177,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1757282398.5851145
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-08.log",
+      "bytes": 2975009,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1757368783.9423547
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-09.log",
+      "bytes": 1601178,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1757455184.7376597
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-10.log",
+      "bytes": 1055656,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1757541585.5584834
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-11.log",
+      "bytes": 1713028,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1757627986.3571308
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-12.log",
+      "bytes": 2246957,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1757714387.210091
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-13.log",
+      "bytes": 3028290,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1757800787.965278
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-14.log",
+      "bytes": 2795376,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1757887188.7420208
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-15.log",
+      "bytes": 1433407,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1757973589.5704823
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-16.log",
+      "bytes": 1254746,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1758059990.3722427
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-17.log",
+      "bytes": 1184278,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1758146384.9126692
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-18.log",
+      "bytes": 1005326,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1758232747.2252176
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-19.log",
+      "bytes": 1622064,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1758319148.045357
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-20.log",
+      "bytes": 1951774,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1758405548.8340774
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-21.log",
+      "bytes": 1061055,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1758491949.6549222
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-22.log",
+      "bytes": 1231511,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1758578350.5189376
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-23.log",
+      "bytes": 1017755,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1758664777.934421
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-24.log",
+      "bytes": 1574398,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1758751172.0553148
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-25.log",
+      "bytes": 2004160,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1758837572.8770325
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-26.log",
+      "bytes": 992327,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1758923973.6600158
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-27.log",
+      "bytes": 953431,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1759010379.900682
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-28.log",
+      "bytes": 1498921,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1759096775.350708
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-29.log",
+      "bytes": 7926729,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1759183192.4455657
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-09-30.log",
+      "bytes": 5419807,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1759269600.5113611
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-01.log",
+      "bytes": 2343965,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1759355998.7609751
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-02.log",
+      "bytes": 2481371,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1759442378.6681309
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-03.log",
+      "bytes": 1707003,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1759528779.4783978
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-04.log",
+      "bytes": 2607034,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1759615156.7443671
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-05.log",
+      "bytes": 1996794,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1759701557.55039
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-06.log",
+      "bytes": 4273792,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1759787999.1770163
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-07.log",
+      "bytes": 2405793,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1759874389.94837
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-08.log",
+      "bytes": 2467967,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1759960799.2659354
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-09.log",
+      "bytes": 2579419,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1760047200.9239428
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-10.log",
+      "bytes": 6016235,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1760133550.0935228
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-11.log",
+      "bytes": 1012879,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1760219952.4393582
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-12.log",
+      "bytes": 1028580,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1760306358.5106776
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-13.log",
+      "bytes": 6480161,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1760392799.7069237
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-14.log",
+      "bytes": 1688122,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1760479179.172899
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-15.log",
+      "bytes": 8122427,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1760565569.9263952
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-16.log",
+      "bytes": 1434482,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1760651955.0077956
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-17.log",
+      "bytes": 2609987,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1760738355.7890542
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-18.log",
+      "bytes": 3895701,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1760824774.7690766
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-19.log",
+      "bytes": 1083409,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1760911157.3896682
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-20.log",
+      "bytes": 1212353,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1760997562.9364083
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-21.log",
+      "bytes": 3457018,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1761084000.3496954
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-22.log",
+      "bytes": 10437560,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1761170392.9585283
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-23.log",
+      "bytes": 1206626,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1761256760.6400015
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-24.log",
+      "bytes": 1166388,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1761343161.4502604
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-25.log",
+      "bytes": 1666186,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1761429593.7147155
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-26.log",
+      "bytes": 3019850,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1761519597.9745018
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-27.log",
+      "bytes": 2757189,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1761605989.7113252
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-28.log",
+      "bytes": 7232513,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1761692397.0600507
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-29.log",
+      "bytes": 4496935,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1761778765.8404086
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-30.log",
+      "bytes": 3855798,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1761865197.8761525
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-10-31.log",
+      "bytes": 3433038,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1761951597.3948176
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-01.log",
+      "bytes": 2000566,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1762037991.4705904
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-02.log",
+      "bytes": 1898091,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1762124385.7824955
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-03.log",
+      "bytes": 2886182,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1762210769.556306
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-04.log",
+      "bytes": 5910937,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1762297170.3565927
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-05.log",
+      "bytes": 1332804,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1762383571.0948787
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-06.log",
+      "bytes": 1328892,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1762469991.017012
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-07.log",
+      "bytes": 2073429,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1762556372.6900332
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-08.log",
+      "bytes": 1174080,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1762642773.5242515
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-09.log",
+      "bytes": 1163639,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1762729174.3287764
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-10.log",
+      "bytes": 1147379,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1762815588.3259177
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-11.log",
+      "bytes": 1187590,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1762901975.9507425
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-12.log",
+      "bytes": 1054915,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1762988376.7911415
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-13.log",
+      "bytes": 1011014,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1763074777.59675
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-14.log",
+      "bytes": 1231474,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1763161178.3615785
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-15.log",
+      "bytes": 1862568,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1763247579.169095
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-16.log",
+      "bytes": 1232025,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1763333980.0154898
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-17.log",
+      "bytes": 5869249,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1763420380.784012
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-18.log",
+      "bytes": 3092088,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1763506781.6161275
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-19.log",
+      "bytes": 2219562,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1763593182.4507456
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-20.log",
+      "bytes": 2509075,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1763679583.2575707
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-21.log",
+      "bytes": 40279407,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1763765984.080192
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-22.log",
+      "bytes": 89495597,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1763852400.1469605
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-23.log",
+      "bytes": 60186978,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1763938800.0114746
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-24.log",
+      "bytes": 74505183,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1764025186.521311
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-25.log",
+      "bytes": 215342610,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1764111600.0013096
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-26.log",
+      "bytes": 108766460,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1764197999.9232218
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-27.log",
+      "bytes": 70151768,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1764284399.3043334
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-28.log",
+      "bytes": 68680670,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1764370792.5489242
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-29.log",
+      "bytes": 48330143,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1764457200.0719457
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-11-30.log",
+      "bytes": 76355822,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1764543591.0336037
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-01.log",
+      "bytes": 58671582,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1764630000.75447
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-02.log",
+      "bytes": 213945999,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1764716399.8920255
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-03.log",
+      "bytes": 80019296,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1764802799.0480518
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-04.log",
+      "bytes": 154572960,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1764889194.0145915
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-05.log",
+      "bytes": 225350632,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1764975594.7510166
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-06.log",
+      "bytes": 226028118,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1765061998.9916923
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-07.log",
+      "bytes": 67117744,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1765148396.1800919
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-08.log",
+      "bytes": 452787924,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1765234796.8837044
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-09.log",
+      "bytes": 692386072,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1765321200.0598817
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-10.log",
+      "bytes": 359676369,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1765407599.8480809
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-11.log",
+      "bytes": 45074619,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1765493999.0579278
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-12.log",
+      "bytes": 115787317,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1765580399.7560925
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-13.log",
+      "bytes": 238968980,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1765666800.5200644
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-14.log",
+      "bytes": 142150102,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1765753151.6395023
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-15.log",
+      "bytes": 218373652,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1765839600.079383
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-16.log",
+      "bytes": 95450028,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1765925999.1842926
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-17.log",
+      "bytes": 115184907,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1766012365.6487203
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-18.log",
+      "bytes": 26416041,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1766098799.726915
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-19.log",
+      "bytes": 37433474,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1766185174.1263242
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-20.log",
+      "bytes": 41460233,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1766271578.7707925
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-21.log",
+      "bytes": 47652544,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1766357983.8154974
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-22.log",
+      "bytes": 13823379,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1766444388.733804
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-23.log",
+      "bytes": 16215196,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1766530796.5611322
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-24.log",
+      "bytes": 10625219,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1766617198.1191514
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-25.log",
+      "bytes": 9366504,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1766703549.5923252
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-26.log",
+      "bytes": 9764914,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1766789950.332239
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-27.log",
+      "bytes": 9971002,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1766876372.0176327
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-28.log",
+      "bytes": 30619641,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1766962769.8288062
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-29.log",
+      "bytes": 9162881,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1767049164.1733823
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-30.log",
+      "bytes": 9398418,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1767135571.51118
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2025-12-31.log",
+      "bytes": 27733949,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1767221978.2648
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-01.log",
+      "bytes": 9582090,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1767308385.5360887
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-02.log",
+      "bytes": 9870791,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1767394790.953023
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-03.log",
+      "bytes": 13408756,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1767481198.0082548
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-04.log",
+      "bytes": 16278986,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1767567597.866485
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-05.log",
+      "bytes": 14759644,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1767653976.2950447
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-06.log",
+      "bytes": 9788113,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1767740359.9335008
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-07.log",
+      "bytes": 9394418,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1767826767.226258
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-08.log",
+      "bytes": 9029951,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1767913173.7212756
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-09.log",
+      "bytes": 9443170,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1767999580.08582
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-10.log",
+      "bytes": 25571940,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1768085985.4258974
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-11.log",
+      "bytes": 12537185,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1768172399.800814
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-12.log",
+      "bytes": 15883939,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1768258800.093096
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-13.log",
+      "bytes": 14402200,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1768345179.5957007
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-14.log",
+      "bytes": 25850745,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1768431596.4476604
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-15.log",
+      "bytes": 12122695,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1768517974.8343158
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-16.log",
+      "bytes": 9713183,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1768604380.4218512
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-17.log",
+      "bytes": 15175422,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1768690773.3084822
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-18.log",
+      "bytes": 25797151,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1768777200.7979789
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-19.log",
+      "bytes": 15153211,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1768863599.7391605
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-20.log",
+      "bytes": 8747288,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1768949993.8226469
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-21.log",
+      "bytes": 5487619,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1769036397.7887118
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-22.log",
+      "bytes": 7092064,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1769122769.391267
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-23.log",
+      "bytes": 6487475,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1769209182.3268292
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-24.log",
+      "bytes": 12772078,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1769295593.254523
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-25.log",
+      "bytes": 15068321,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1769381993.972334
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-26.log",
+      "bytes": 12325125,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1769468397.0643365
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-27.log",
+      "bytes": 11433931,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1769554777.8485715
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-28.log",
+      "bytes": 14662972,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1769641200.7301722
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-29.log",
+      "bytes": 9673777,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1769727585.762127
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-30.log",
+      "bytes": 8738644,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1769813992.8753846
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-01-31.log",
+      "bytes": 7598108,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1769900399.9328368
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-01.log",
+      "bytes": 8292531,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1769986776.3744347
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-02.log",
+      "bytes": 7089660,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1770073177.1941774
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-03.log",
+      "bytes": 7008079,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1770159577.9817188
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-04.log",
+      "bytes": 13007920,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1770245979.7532542
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-05.log",
+      "bytes": 7202065,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1770332383.835966
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-06.log",
+      "bytes": 6978068,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1770418790.6798518
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-07.log",
+      "bytes": 7606721,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1770505198.6418273
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-08.log",
+      "bytes": 8140750,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1770591600.4156344
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-09.log",
+      "bytes": 9217246,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1770677999.0011249
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-10.log",
+      "bytes": 15024531,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1770764383.6229868
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-11.log",
+      "bytes": 9428840,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1770850784.3992658
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-12.log",
+      "bytes": 8848177,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1770937195.308969
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-13.log",
+      "bytes": 12494336,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1771023585.9927638
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-14.log",
+      "bytes": 11334430,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1771109986.8808897
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-15.log",
+      "bytes": 7467446,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1771196391.113771
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-16.log",
+      "bytes": 7536114,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1771282799.4178417
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-17.log",
+      "bytes": 7552003,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1771369189.4421525
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-18.log",
+      "bytes": 7788032,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1771455590.263632
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-19.log",
+      "bytes": 8371218,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1771541992.2317975
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-20.log",
+      "bytes": 7722665,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1771628394.0188282
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-21.log",
+      "bytes": 7495739,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1771714794.9886334
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-22.log",
+      "bytes": 9347230,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1771801198.6975296
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-23.log",
+      "bytes": 11068389,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1771887598.8438034
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-24.log",
+      "bytes": 7249453,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1771973998.2550216
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-25.log",
+      "bytes": 7636577,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1772060395.8973935
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-26.log",
+      "bytes": 7129169,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1772146796.40944
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-27.log",
+      "bytes": 9094996,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1772233200.03371
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-02-28.log",
+      "bytes": 23079367,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1772319600.0168362
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-01.log",
+      "bytes": 9995190,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1772405998.9078095
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-02.log",
+      "bytes": 7194738,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1772492399.7023695
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-03.log",
+      "bytes": 9383648,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1772578800.5059733
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-04.log",
+      "bytes": 10944314,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1772665197.6707606
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-05.log",
+      "bytes": 7253480,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1772751567.5804484
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-06.log",
+      "bytes": 7009848,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1772837969.9211302
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-07.log",
+      "bytes": 7038333,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1772924372.9752626
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-08.log",
+      "bytes": 7225526,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1773010796.0370498
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-09.log",
+      "bytes": 7075509,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1773097180.7892034
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-10.log",
+      "bytes": 9021319,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1773183596.4118521
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-11.log",
+      "bytes": 8724375,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1773269997.8662546
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-12.log",
+      "bytes": 13266603,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1773356398.1318164
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-13.log",
+      "bytes": 14899960,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1773442800.0557714
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-14.log",
+      "bytes": 7776360,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1773529200.0464375
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-15.log",
+      "bytes": 8288220,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1773615584.4629507
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-16.log",
+      "bytes": 7453263,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1773701967.741125
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-17.log",
+      "bytes": 7077596,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1773788375.9871962
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-18.log",
+      "bytes": 7137516,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1773874784.0016983
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-19.log",
+      "bytes": 11533019,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1773961199.5810082
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-20.log",
+      "bytes": 8681625,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1774047599.8390062
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-21.log",
+      "bytes": 8653795,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1774133967.9574025
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-22.log",
+      "bytes": 7170851,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1774220396.1181724
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-23.log",
+      "bytes": 7999409,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1774306775.4714873
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-24.log",
+      "bytes": 7406311,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1774393178.665623
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-25.log",
+      "bytes": 7387604,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1774479582.542657
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-26.log",
+      "bytes": 8970128,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1774566000.0413437
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-27.log",
+      "bytes": 8228469,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1774652400.0598338
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-28.log",
+      "bytes": 10142036,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1774738800.0345335
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-29.log",
+      "bytes": 12676472,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1774821597.7604885
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-30.log",
+      "bytes": 12278273,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1774908000.0651665
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-03-31.log",
+      "bytes": 11046921,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1774994395.786673
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-01.log",
+      "bytes": 11668591,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1775080800.0584347
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-02.log",
+      "bytes": 11263380,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1775167200.0581408
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-03.log",
+      "bytes": 11577067,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1775253600.0381377
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-04.log",
+      "bytes": 12442597,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1775340000.0646338
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-05.log",
+      "bytes": 16115662,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1775426400.0462458
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-06.log",
+      "bytes": 15967038,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1775512800.036329
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-07.log",
+      "bytes": 11311440,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1775599200.067807
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-08.log",
+      "bytes": 11162257,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1775685600.058621
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-09.log",
+      "bytes": 11505598,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1775772000.0482519
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-10.log",
+      "bytes": 13748705,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1775858400.0692296
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-11.log",
+      "bytes": 14026879,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1775944800.066312
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-12.log",
+      "bytes": 11301550,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1776031200.0519497
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-13.log",
+      "bytes": 11837868,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1776117600.045372
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-14.log",
+      "bytes": 11229558,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1776204000.0382817
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-15.log",
+      "bytes": 11255390,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1776290400.056684
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-16.log",
+      "bytes": 16768599,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1776376800.0503957
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-17.log",
+      "bytes": 11818800,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1776463200.0621428
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-18.log",
+      "bytes": 11621915,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1776549600.0669713
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-19.log",
+      "bytes": 11450155,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1776636000.0422497
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-20.log",
+      "bytes": 17547020,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1776722400.0384676
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-21.log",
+      "bytes": 12408733,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1776808800.055549
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-22.log",
+      "bytes": 16789668,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1776895200.0644467
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-23.log",
+      "bytes": 12959478,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1776981600.05312
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-24.log",
+      "bytes": 16355848,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1777068000.0770946
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-25.log",
+      "bytes": 12241567,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1777154400.056044
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-26.log",
+      "bytes": 15619788,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1777240800.0602944
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-27.log",
+      "bytes": 13658658,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1777327200.0358834
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-28.log",
+      "bytes": 11475666,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1777413600.0310287
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-29.log",
+      "bytes": 12494389,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1777500000.0536604
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-04-30.log",
+      "bytes": 11889714,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1777586400.047558
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-01.log",
+      "bytes": 12510979,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1777672800.0374477
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-02.log",
+      "bytes": 11444386,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1777759200.0450068
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-03.log",
+      "bytes": 11458045,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1777845600.064089
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-04.log",
+      "bytes": 14033977,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1777932000.045234
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-05.log",
+      "bytes": 11339054,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1778018400.0375433
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-06.log",
+      "bytes": 16043656,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1778104800.051831
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-07.log",
+      "bytes": 16308580,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1778191200.0467896
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-08.log",
+      "bytes": 11465687,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1778277600.043868
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-09.log",
+      "bytes": 11471937,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1778364000.0663455
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-10.log",
+      "bytes": 14839643,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1778450400.0750158
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-11.log",
+      "bytes": 9347161,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1778536800.0392601
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-12.log",
+      "bytes": 9879844,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1778623198.008585
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-13.log",
+      "bytes": 11048347,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1778709600.0374682
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-14.log",
+      "bytes": 11082997,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1778796000.0652983
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-15.log",
+      "bytes": 9645942,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1778882400.041724
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-16.log",
+      "bytes": 14378917,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1778968800.0540342
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-17.log",
+      "bytes": 10274675,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1779055200.0395432
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-18.log",
+      "bytes": 13528935,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1779141600.0851896
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-19.log",
+      "bytes": 11483361,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1779228000.0477974
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-20.log",
+      "bytes": 15864427,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1779314400.0636702
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-21.log",
+      "bytes": 14588549,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1779400800.038451
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-22.log",
+      "bytes": 15048741,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1779487200.0571747
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-23.log",
+      "bytes": 17878340,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1779573600.045883
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-24.log",
+      "bytes": 19598021,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1779660000.04449
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-25.log",
+      "bytes": 14572842,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1779746400.0689256
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-26.log",
+      "bytes": 18071120,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1779832800.0501344
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-27.log",
+      "bytes": 19052250,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1779919200.0417347
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-28.log",
+      "bytes": 20498920,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1780005600.0636501
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-29.log",
+      "bytes": 13931430,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1780092000.0375948
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-30.log",
+      "bytes": 18588740,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1780178400.0609832
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-05-31.log",
+      "bytes": 14168844,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1780264800.042347
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-01.log",
+      "bytes": 15123899,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1780351200.0667925
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-02.log",
+      "bytes": 13966789,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1780437600.0444481
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-03.log",
+      "bytes": 14810043,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1780524000.0434675
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-04.log",
+      "bytes": 15019015,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1780610400.0642805
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-05.log",
+      "bytes": 15853284,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1780696800.0679553
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-06.log",
+      "bytes": 16044677,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1780783200.065703
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-07.log",
+      "bytes": 17570690,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1780869600.05404
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-08.log",
+      "bytes": 14869361,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1780956000.0497167
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-09.log",
+      "bytes": 18752527,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1781042400.0382836
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-10.log",
+      "bytes": 15450446,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1781128800.0501482
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-11.log",
+      "bytes": 13650825,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1781215200.0385942
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-12.log",
+      "bytes": 14126194,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1781301600.059019
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-13.log",
+      "bytes": 14243906,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1781388000.059163
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-14.log",
+      "bytes": 17976704,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1781474400.043328
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-15.log",
+      "bytes": 15895653,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1781560800.0718133
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-16.log",
+      "bytes": 15112273,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1781647200.0367506
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-17.log",
+      "bytes": 19649986,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1781733600.0487802
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-18.log",
+      "bytes": 18350602,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1781820000.0692601
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-19.log",
+      "bytes": 17601427,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1781906400.0752404
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-20.log",
+      "bytes": 14338290,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1781992800.0515115
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-21.log",
+      "bytes": 15921806,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1782079200.0417404
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-22.log",
+      "bytes": 18374301,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1782165600.0351539
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-23.log",
+      "bytes": 14164872,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1782252000.070706
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-24.log",
+      "bytes": 18003469,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1782338400.0544941
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-25.log",
+      "bytes": 15868333,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1782424800.0483077
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-26.log",
+      "bytes": 20630566,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1782511200.050269
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-27.log",
+      "bytes": 22572173,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1782597600.0496895
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-28.log",
+      "bytes": 16614396,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1782684000.048559
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-29.log",
+      "bytes": 24067557,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1782770400.0486732
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-06-30.log",
+      "bytes": 19468453,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1782856800.0653746
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-01.log",
+      "bytes": 16017758,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1782943200.0158641
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-02.log",
+      "bytes": 31115309,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1783029600.0448487
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-03.log",
+      "bytes": 25148745,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1783116000.0666254
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-04.log",
+      "bytes": 18401438,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1783202400.0503666
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-05.log",
+      "bytes": 29655706,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1783288800.048319
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-06.log",
+      "bytes": 14395854,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1783375200.033859
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-07.log",
+      "bytes": 14375177,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1783461600.0464013
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-08.log",
+      "bytes": 15552401,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1783548000.0422745
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-09.log",
+      "bytes": 21449333,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1783634400.0649457
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-10.log",
+      "bytes": 20012679,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1783720800.074134
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-11.log",
+      "bytes": 10052988,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1783807200.0449836
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-12.log",
+      "bytes": 6365881,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1783893595.5029252
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-13.log",
+      "bytes": 12018252,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1783980000.0510538
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-14.log",
+      "bytes": 9726850,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1784066400.049362
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-15.log",
+      "bytes": 9930875,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1784152800.0516334
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-16.log",
+      "bytes": 9556958,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1784239200.0358195
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-17.log",
+      "bytes": 9795594,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1784325600.0330417
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-18.log",
+      "bytes": 9864339,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1784412000.0569792
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-19.log",
+      "bytes": 9802317,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1784498400.0532472
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-20.log",
+      "bytes": 9784231,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1784584800.0375588
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-21.log",
+      "bytes": 17698880,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1784671200.040787
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-22.log",
+      "bytes": 11192888,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1784757600.036592
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-23.log",
+      "bytes": 9836099,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1784844000.0373755
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-24.log",
+      "bytes": 12276574,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1784930400.0245075
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-25.log",
+      "bytes": 26480088,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1785016800.0609124
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-26.log",
+      "bytes": 25776824,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1785103200.0753124
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-27.log",
+      "bytes": 28048797,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1785189600.069434
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-28.log",
+      "bytes": 30170505,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1785276000.0544178
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-29.log",
+      "bytes": 15519614,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1785362400.0645497
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-30.log",
+      "bytes": 18660490,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1785448800.0202649
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-07-31.log",
+      "bytes": 30516172,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1785535200.0651333
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-01.log",
+      "bytes": 20036103,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1785621600.0300057
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-02.log",
+      "bytes": 5344181,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1785708000.0795755
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-03.log",
+      "bytes": 41475506,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1785794400.0177212
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-04.log",
+      "bytes": 28069804,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1785880800.019688
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-05.log",
+      "bytes": 27922655,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1785967200.0253336
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-06.log",
+      "bytes": 28057948,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1786053600.0297515
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-07.log",
+      "bytes": 28006908,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1786140000.0219412
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-08.log",
+      "bytes": 35871345,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1786226400.0231478
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-09.log",
+      "bytes": 35703892,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1786312800.0307453
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-10.log",
+      "bytes": 31363331,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1786399200.029794
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-11.log",
+      "bytes": 31218358,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1786485600.027481
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-12.log",
+      "bytes": 30996915,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1786572000.0137084
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-13.log",
+      "bytes": 32738392,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1786658400.0336792
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-14.log",
+      "bytes": 27999643,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1786744800.03981
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-15.log",
+      "bytes": 27438541,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1786831200.0432801
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-16.log",
+      "bytes": 32904165,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1786917600.0450985
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-17.log",
+      "bytes": 28498961,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1787004000.0363936
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-18.log",
+      "bytes": 27579008,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1787090400.0481665
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-19.log",
+      "bytes": 27424323,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1787176800.047402
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-20.log",
+      "bytes": 32746243,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1787263200.0562463
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-21.log",
+      "bytes": 27293241,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1787349600.057802
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-22.log",
+      "bytes": 27349152,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1787436000.0453577
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-23.log",
+      "bytes": 29315920,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1787522400.0661926
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-24.log",
+      "bytes": 30665341,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1787608800.0459661
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-25.log",
+      "bytes": 72376385,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1787695200.068625
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-26.log",
+      "bytes": 77736841,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1787781600.0465095
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-27.log",
+      "bytes": 88084757,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1787868000.0362
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-28.log",
+      "bytes": 81143937,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1787954400.0428565
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-29.log",
+      "bytes": 75437991,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1788040800.0535402
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-30.log",
+      "bytes": 94309496,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1788127200.0593114
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-08-31.log",
+      "bytes": 76819707,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1788213600.0598567
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-01.log",
+      "bytes": 77157228,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1788300000.0512846
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-02.log",
+      "bytes": 75981483,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1788386400.0575063
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-03.log",
+      "bytes": 81978328,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1788472800.038563
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-04.log",
+      "bytes": 76791666,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1788559200.0473332
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-05.log",
+      "bytes": 82918688,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1788645600.0332587
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-06.log",
+      "bytes": 80630690,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1788732000.0693958
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-07.log",
+      "bytes": 74962627,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1788818400.041773
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-08.log",
+      "bytes": 74882158,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1788904799.0068002
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-09.log",
+      "bytes": 75211473,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1788991200.068913
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-10.log",
+      "bytes": 74979362,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1789077600.0654192
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-11.log",
+      "bytes": 75129263,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1789164000.065852
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-12.log",
+      "bytes": 75000739,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1789250400.0501318
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-13.log",
+      "bytes": 76636615,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1789336800.0901442
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-14.log",
+      "bytes": 76136969,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1789423200.0537174
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-15.log",
+      "bytes": 78176088,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1789509600.0513794
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-16.log",
+      "bytes": 74877824,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1789596000.0588253
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-17.log",
+      "bytes": 78114299,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1789682400.0698655
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-18.log",
+      "bytes": 75030483,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1789768800.0537434
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-19.log",
+      "bytes": 76744538,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1789855200.0645704
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-20.log",
+      "bytes": 74965547,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1789941600.0599918
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-21.log",
+      "bytes": 80538384,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1790028000.0311735
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-22.log",
+      "bytes": 82582063,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1790114400.0516064
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-23.log",
+      "bytes": 76674762,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1790200800.0392632
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-24.log",
+      "bytes": 75153710,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1790287200.0714004
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-25.log",
+      "bytes": 76622160,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1790373600.029439
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-26.log",
+      "bytes": 79877216,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1790460000.0466096
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-27.log",
+      "bytes": 88650329,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1790546400.0511925
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-28.log",
+      "bytes": 95347118,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1790632800.0520825
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-29.log",
+      "bytes": 78222597,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1790719200.0633218
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-09-30.log",
+      "bytes": 308271706,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1790805600.0468748
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-01.log",
+      "bytes": 112476287,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1790892000.0385475
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-02.log",
+      "bytes": 80986036,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1790978400.0512323
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-03.log",
+      "bytes": 74324193,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1791064800.0377123
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-04.log",
+      "bytes": 74776057,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1791151200.0297306
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-05.log",
+      "bytes": 81400251,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1791237600.0528471
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-06.log",
+      "bytes": 90035403,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1791324000.033655
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-07.log",
+      "bytes": 114946347,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1791410400.0799851
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-08.log",
+      "bytes": 81747414,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1791496800.0604405
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-09.log",
+      "bytes": 127928333,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1791583200.048816
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-10.log",
+      "bytes": 1054100920,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1791669600.0274096
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-11.log",
+      "bytes": 3308060623,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1791756000.0217144
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-12.log",
+      "bytes": 3431591993,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1791842400.0196218
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-13.log",
+      "bytes": 3537829040,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1791928800.0275047
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-14.log",
+      "bytes": 3579185742,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1792015200.0374036
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-15.log",
+      "bytes": 3635362069,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1792101599.0275955
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-16.log",
+      "bytes": 3662145683,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1792188000.0490937
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-17.log",
+      "bytes": 3724477566,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1792274400.0526977
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-18.log",
+      "bytes": 3775151964,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1792360799.0327244
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-19.log",
+      "bytes": 3825031139,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1792447200.0386026
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-20.log",
+      "bytes": 3851046606,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1792533600.038556
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-21.log",
+      "bytes": 3889548823,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1792620000.0343833
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-22.log",
+      "bytes": 3917167137,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1792706400.0663984
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-23.log",
+      "bytes": 3963711102,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1792792800.0905063
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-24.log",
+      "bytes": 4009248330,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1792879200.0810535
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-25.log",
+      "bytes": 4216539691,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1792969199.214576
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-26.log",
+      "bytes": 4116024461,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1793055600.0398118
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-27.log",
+      "bytes": 4273991767,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1793141999.706013
+    },
+    {
+      "path": "/www/server/pgsql/logs/postgresql-2026-10-28.log",
+      "bytes": 4469352549,
+      "uid": 1004,
+      "mode": "0o600",
+      "mtime": 1793228399.7197006
+    }
+  ],
+  "bytes": 82813963032,
+  "excludedOpenPaths": [
+    "/www/server/pgsql/logs/pgsql.log",
+    "/www/server/pgsql/logs/postgresql-2026-11-28_000000.log"
+  ],
+  "action": "After approval, compress verified closed exact listed files; verify decompressed hash, preserve uid/gid/mode, then replace original with compressed copy. No log contents discarded. No active log, WAL, database, application or backup deletion."
+}
